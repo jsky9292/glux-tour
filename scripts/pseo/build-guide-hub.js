@@ -4,7 +4,6 @@
  * 실행: node scripts/pseo/build-guide-hub.js
  */
 const fs = require('fs'), path = require('path')
-const KAKAO = 'https://open.kakao.com/o/gjyncvGi'
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const cur = JSON.parse(fs.readFileSync(path.join(__dirname, 'curation.json'), 'utf8'))
 const bySlug = Object.fromEntries(cur.map(p => [p.slug, p]))
@@ -126,7 +125,7 @@ const html = `<!DOCTYPE html>
   <span class="eyebrow">GLUX 미식 큐레이션</span>
   <h1>오사카·간사이 미식 가이드</h1>
   <p>구글 평점순으로 고른 진짜 맛집. 마음에 드는 곳을 골라 문의하면, 예약·통역·전용차량 동선까지 GLUX가 도와드립니다.</p>
-  <div class="cta"><a href="https://gluxtour.com/#contact" class="btn btn-g">무료 여행 문의하기 →</a><a href="${KAKAO}" target="_blank" rel="noopener" class="btn btn-l">카카오톡 상담</a></div>
+  <div class="cta"><a href="https://gluxtour.com/#contact" class="btn btn-g">무료 여행 문의하기 →</a></div>
 </div></header>
   <section class="sec"><div class="wrap"><h2>여행 <b>정보 가이드</b> <span style="font-size:14px;color:var(--mist);font-weight:600">— 코스·교통·명소·테마 ${Object.keys(GLABEL).length}편</span></h2></div></section>
 ${guideSection}
@@ -136,11 +135,12 @@ ${sections}
     <p>원하는 맛집·온천만 알려주세요. 예약·통역·전용차량 동선까지 올인원으로 짜드립니다.</p>
     <a href="https://gluxtour.com/#contact" class="btn btn-g" style="display:inline-flex">무료 여행 문의하기 →</a>
   </div></div>
-<footer>© GLUX Tour · 오사카·간사이 현지 직영 여행사 · <a href="https://gluxtour.com/">gluxtour.com</a></footer>
+<footer>© GLUX Tour · 오사카·간사이 현지 직영 여행사 · <a href="https://gluxtour.com/">gluxtour.com</a> · <a href="/about/">회사소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></footer>
 <div class="sticky">
-  <a href="${KAKAO}" target="_blank" rel="noopener" class="k">카톡 상담</a>
+  
   <a href="https://gluxtour.com/#contact" class="g">무료 여행 문의 →</a>
 </div>
+<script src="/site-config.js" defer></script>
 </body>
 </html>
 `

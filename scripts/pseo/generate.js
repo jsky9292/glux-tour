@@ -7,7 +7,6 @@
 const fs = require('fs')
 const path = require('path')
 
-const KAKAO = 'https://open.kakao.com/o/gjyncvGi'
 const OUT_ROOT = path.join(__dirname, '..', '..', 'public', 'tour')
 
 const INCLUDED = ['전용차량 공항 픽업 · 송영', '한국어 가능 현지 코디 · 가이드', '100% 맞춤 일정 설계', '숙소 · 맛집 예약 대행', '여행 중 실시간 카톡 지원']
@@ -117,8 +116,21 @@ function render(p) {
   const inc = (p.included || INCLUDED).map(x => `    <div>${x}</div>`).join('\n')
   const forWhomHtml = p.forWhom ? ('<section class="blk"><div class="wrap">\n  <div class="sov">For You</div>\n  <h2>이런 여행자께 추천합니다</h2>\n  <ul class="pl">\n' + p.forWhom.map(x => '    <li>' + x + '</li>').join('\n') + '\n  </ul>\n</div></section>\n\n') : ''
   const mapHtml = p.mapPlace ? ('<section class="blk"><div class="wrap">\n  <div class="sov">Location</div>\n  <h2>위치</h2>\n  <iframe class="gmap" src="https://maps.google.com/maps?q=' + encodeURIComponent(p.mapPlace) + '&z=12&hl=ko&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>\n</div></section>\n\n') : ''
-  const gal = Array.from({ length: p.galCount || 6 }, (_, k) => k + 1).map(i => `    <div class="gi" style="background-image:url(../img/gallery/${p.slug}-${i}.jpg)"></div>`).join('\n')
+  // 사진 갤러리: public/tour/img/gallery/{slug}-1.jpg ~ -6.jpg 파일이 있을 때만 섹션 생성
+  const galFiles = Array.from({ length: p.galCount || 6 }, (_, k) => k + 1)
+    .filter(i => fs.existsSync(path.join(OUT_ROOT, 'img', 'gallery', `${p.slug}-${i}.jpg`)))
+  const gal = galFiles.map(i => `    <div class="gi" style="background-image:url(../img/gallery/${p.slug}-${i}.jpg)"></div>`).join('\n')
   const galNote = p.galleryReal ? '* GLUX 고객의 실제 여행 사진입니다.' : '* 이미지는 이해를 돕기 위한 예시입니다.'
+  const galHtml = galFiles.length ? `<section class="blk"><div class="wrap">
+  <div class="sov">Gallery</div>
+  <h2>사진으로 미리 보기</h2>
+  <div class="gal">
+${gal}
+  </div>
+  <p class="gal-note">${galNote}</p>
+</div></section>
+
+` : ''
   const revs = p.reviews.map(r => `    <div class="rc"><div class="stars">${'★'.repeat(r.s)}</div><p class="rtxt">"${r.txt}"</p><div class="rau"><div class="rav">${r.name.slice(0, 1)}</div><div><div class="rname">${r.name}</div><div class="rtrip">${r.trip}</div></div></div></div>`).join('\n')
   const faqHtml = p.faq.map(f => `    <details><summary>${f.q}</summary><p>${f.a}</p></details>`).join('\n')
   const faqLd = p.faq.map(f => `    {"@type":"Question","name":${jstr(f.q)},"acceptedAnswer":{"@type":"Answer","text":${jstr(f.a)}}}`).join(',\n')
@@ -140,7 +152,7 @@ function render(p) {
 <meta property="og:site_name" content="GLUX Tour">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.min.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TouristTrip","name":${jstr(p.kw)},"description":${jstr(p.description)},"provider":{"@type":"TravelAgency","name":"GLUX Tour","url":"https://gluxtour.com/","telephone":"+81-80-5706-7979"}}
+{"@context":"https://schema.org","@type":"TouristTrip","name":${jstr(p.kw)},"description":${jstr(p.description)},"provider":{"@type":"TravelAgency","name":"GLUX Tour","url":"https://gluxtour.com/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -165,7 +177,7 @@ ${STYLE}
     <p class="lead">${esc(p.lead)}</p>
     <div class="hero-cta">
       <a href="#apply" class="btn btn-gold">무료 상담 신청하기 →</a>
-      <a href="${KAKAO}" target="_blank" rel="noopener" class="btn btn-line">카카오톡 상담</a>
+      
     </div>
     <div class="trust"><span>현지 20년+ 직영</span><span>한국어 현지인 케어</span><span>전용차량 픽업</span><span>맞춤 설계</span></div>
   </div>
@@ -186,16 +198,7 @@ ${areas}
   ${p.areasNote ? `<p class="body" style="margin-top:22px;font-size:13.5px;color:var(--mist)">${p.areasNote}</p>` : ''}
 </div></section>
 
-${forWhomHtml}<section class="blk"><div class="wrap">
-  <div class="sov">Gallery</div>
-  <h2>사진으로 미리 보기</h2>
-  <div class="gal">
-${gal}
-  </div>
-  <p class="gal-note">${galNote}</p>
-</div></section>
-
-<section class="blk"><div class="wrap">
+${forWhomHtml}${galHtml}<section class="blk"><div class="wrap">
   <div class="sov">Included</div>
   <h2>이 여행에 포함됩니다</h2>
   <div class="inc">
@@ -244,7 +247,7 @@ ${faqHtml}
       <div class="ok" id="lOk"><h3>상담 신청 완료</h3><p>24시간 내 연락드리겠습니다.</p></div>
     </div>
     <div class="hero-cta" style="justify-content:center;margin-top:20px">
-      <a href="${KAKAO}" target="_blank" rel="noopener" class="btn btn-line">카카오톡으로 문의</a>
+      
     </div>
   </div>
 </section>
@@ -268,8 +271,9 @@ async function submitLead(){
 (function(){var t=new Date().toISOString().split('T')[0];var a=document.getElementById('lCI'),b=document.getElementById('lCO');if(a)a.setAttribute('min',t);if(b)b.setAttribute('min',t);})();
 </script>
 
-<footer>© 2024 GLUX Tour · 오사카·간사이 현지 직영 여행사 · <a href="https://gluxtour.com/">gluxtour.com</a></footer>
+<footer>© 2024 GLUX Tour · 오사카·간사이 현지 직영 여행사 · <a href="https://gluxtour.com/">gluxtour.com</a> · <a href="/about/">회사소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></footer>
 
+<script src="/site-config.js" defer></script>
 </body>
 </html>
 `

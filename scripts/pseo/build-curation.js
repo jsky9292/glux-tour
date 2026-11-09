@@ -6,7 +6,6 @@
  */
 const fs = require('fs')
 const path = require('path')
-const KAKAO = 'https://open.kakao.com/o/gjyncvGi'
 const OUT = path.join(__dirname, '..', '..', 'public', 'guide')
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const j = s => JSON.stringify(s)
@@ -109,14 +108,13 @@ function render(p) {
     const ph = it.photo ? `<img class="ph" src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : ''
     const price = it.price ? ` <span class="price">${esc(it.price)}</span>` : ''
     const ed = it.editorial ? `<div class="edsum">${esc(it.editorial)} <span class="src2">— Google 요약</span></div>` : ''
-    const miniTxt = isSpot ? '여기 궁금하면 톡으로 물어보기' : '이 가게 궁금하면 톡으로 물어보기'
     return `  <div class="item">
     <div class="ihead"><span class="rk">${i + 1}</span><h3>${nameHtml}${it.ja ? ` <span class="ja">${esc(it.ja)}</span>` : ''}</h3></div>
     <div>${it.area ? `<span class="atag">${esc(it.area)}</span> ` : ''}${rate}${price}</div>
     ${ph}${ed}
     <p>${it.desc}</p>
     ${it.point ? `<div class="pt"><b>추천 포인트</b> · ${esc(it.point)}</div>` : ''}
-    ${mapLnk}${tabLnk}<br><a href="${KAKAO}" target="_blank" rel="noopener" class="mini" onclick="if(window.gtag)gtag('event','click_kakao',{from:'item'})">${miniTxt}</a>
+    ${mapLnk}${tabLnk}
   </div>`
   }).join('\n')
   const kf = p.keyFacts.map(x => `    <li>${esc(x)}</li>`).join('\n')
@@ -168,8 +166,8 @@ ${faqLd}
   <span class="eyebrow">${esc(p.eyebrow || 'GLUX 큐레이션')}</span>
   <h1>${esc(p.h1 || p.title)}</h1>
   <p class="sum">${p.summary}</p>
-  <p class="pos">간사이 현지 30년. 거품 없이, 진짜 괜찮은 곳만 골라 알려드려요.</p>
-  <div class="cta"><a href="${KAKAO}" target="_blank" rel="noopener" class="btn btn-g" onclick="if(window.gtag)gtag('event','click_kakao',{from:'hero'})">현지인에게 톡으로 물어보기</a><a href="#form" class="btn btn-l" onclick="if(window.gtag)gtag('event','cta_click',{from:'hero'})">여행 문의 남기기</a></div>
+  <p class="pos">간사이 현지 20년. 거품 없이, 진짜 괜찮은 곳만 골라 알려드려요.</p>
+  <div class="cta"><a href="#form" class="btn btn-l" onclick="if(window.gtag)gtag('event','cta_click',{from:'hero'})">여행 문의 남기기</a></div>
 </div></header>
 
 <div class="wrap">
@@ -185,8 +183,8 @@ ${items}
 
   <div class="banner">
     <h3>어디로 갈지 애매하면, 현지인에게 물어보세요</h3>
-    <p>30년 현지에서 거품 없이 진짜만 알려드려요. 톡으로 편하게 물어보시면 됩니다.</p>
-    <a href="${KAKAO}" target="_blank" rel="noopener" class="btn btn-g" style="display:inline-flex" onclick="if(window.gtag)gtag('event','click_kakao',{from:'banner'})">톡으로 물어보기</a>
+    <p>20년 현지에서 거품 없이 진짜만 알려드려요. 톡으로 편하게 물어보시면 됩니다.</p>
+    
   </div>
 ${p.tips && p.tips.length ? `
   <section>
@@ -205,8 +203,8 @@ ${faqHtml}
 
   <div class="cend" ${heroCss} id="form">
     <h2>${esc(p.kw)}, <b>현지인에게 물어보세요</b></h2>
-    <p>카톡이 제일 빨라요. 폼으로 남기셔도 24시간 내에, 거품 없이 알려드립니다.</p>
-    <a href="${KAKAO}" target="_blank" rel="noopener" class="btn btn-g" style="display:inline-flex;margin:6px auto 0" onclick="if(window.gtag)gtag('event','click_kakao',{from:'cend'})">카톡으로 바로 물어보기</a>
+    <p>폼으로 남기시면 24시간 내에, 거품 없이 알려드립니다.</p>
+    
     <div class="form">
       <div id="lfArea">
         <div class="ft" style="font-size:14px;font-weight:700;color:var(--mist);text-align:center;margin-bottom:12px">또는 여기에 남겨주세요</div>
@@ -217,7 +215,7 @@ ${faqHtml}
         <button class="btn btn-g" id="lBtn" onclick="submitLead()">문의 남기기</button>
         <div class="nt">상담·문의는 무료예요 · 접수 후 24시간 내 연락</div>
       </div>
-      <div class="ok" id="lOk"><div class="ic">✓</div><h3>문의가 접수됐어요!</h3><p>담당자가 확인 후 <b>24시간 내</b>에 연락드릴게요.<br>더 빠른 상담을 원하시면 카카오톡으로 문의하세요.</p><a class="kk" href="${KAKAO}" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_kakao',{from:'success'})">카카오톡으로 바로 상담 →</a></div>
+      <div class="ok" id="lOk"><div class="ic">✓</div><h3>문의가 접수됐어요!</h3><p>담당자가 확인 후 <b>24시간 내</b>에 연락드릴게요.</p></div>
     </div>
   </div>
 ${rel ? `
@@ -232,10 +230,10 @@ ${rel}
     : '※ 평점·사진 출처: Google 지도. 타베로그 평점은 현지 기준이 엄격해 <b>3.5 이상이면 우수</b>합니다(구글 평점과 스케일이 달라요). 가격·영업시간·메뉴는 변동될 수 있어 방문 전 확인을 권하며, 정확한 예약·최신 정보는 톡으로 물어보시면 거품 없이 알려드립니다.'}</p>
 </div>
 
-<footer>© GLUX Tour · 오사카·간사이 현지 직영 여행사 · <a href="https://gluxtour.com/">gluxtour.com</a></footer>
+<footer>© GLUX Tour · 오사카·간사이 현지 직영 여행사 · <a href="https://gluxtour.com/">gluxtour.com</a> · <a href="/about/">회사소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></footer>
 
 <div class="sticky">
-  <a href="${KAKAO}" target="_blank" rel="noopener" class="k" onclick="if(window.gtag)gtag('event','click_kakao',{from:'sticky'})">카톡 상담</a>
+  
   <a href="#form" class="g" onclick="if(window.gtag)gtag('event','cta_click',{from:'sticky'})">여행 문의 남기기</a>
 </div>
 
@@ -254,6 +252,7 @@ async function submitLead(){
 }
 (function(){var t=new Date().toISOString().split('T')[0];['lCI','lCO'].forEach(function(id){var el=document.getElementById(id);if(el)el.setAttribute('min',t);});})();
 </script>
+<script src="/site-config.js" defer></script>
 </body>
 </html>
 `

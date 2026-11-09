@@ -6,7 +6,6 @@
 const fs = require('fs')
 const path = require('path')
 
-const KAKAO = 'https://open.kakao.com/o/gjyncvGi'
 const SRC = path.join(__dirname, 'guides')
 const OUT = path.join(__dirname, '..', '..', 'public', 'guide')
 
@@ -145,6 +144,8 @@ function render(a) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 애드센스 '가치 없는 콘텐츠' 대응: AI 일반 가이드는 색인 제외. 실제 일정 기반 글만 색인 -->
+
 <title>${esc(a.title)}</title>
 <meta name="description" content="${esc(a.description)}">
 <link rel="canonical" href="${url}">
@@ -205,7 +206,7 @@ ${faqHtml}
       </div>
       <div class="btns">
         <a href="/private/" class="btn btn-gold" onclick="if(window.gtag)gtag('event','cta_click',{from:'guide'})">무료 견적 신청 →</a>
-        <a href="${KAKAO}" target="_blank" rel="noopener" class="btn btn-line" onclick="if(window.gtag)gtag('event','click_kakao',{from:'guide'})">카카오톡 상담</a>
+        
       </div>
     </div>
 
@@ -213,8 +214,9 @@ ${faqHtml}
   </article>
 </div>
 
-<footer>© 2024 GLUX Tour · 오사카·간사이 현지 직영 여행사 · <a href="https://gluxtour.com/">gluxtour.com</a></footer>
+<footer>© 2024 GLUX Tour · 오사카·간사이 현지 직영 여행사 · <a href="https://gluxtour.com/">gluxtour.com</a> · <a href="/about/">회사소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></footer>
 
+<script src="/site-config.js" defer></script>
 </body>
 </html>
 `
