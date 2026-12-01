@@ -98,4 +98,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://gluxtour.com/area/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gluxtour.com/area/fukuoka/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gluxtour.com/area/fukuoka/first-course/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
 </urlset>
