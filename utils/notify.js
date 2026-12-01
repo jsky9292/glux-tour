@@ -19,12 +19,12 @@ async function sendTelegram(text) {
 function notifyNewApplication(a) {
   const line = (k, v) => v ? `${k}: ${escapeHtml(String(v))}\n` : ''
   const text =
-    `<b>[새 여행 문의]</b>\n` +
+    `<b>[${a.title || '새 여행 문의'}]</b>\n` +
     line('이름', a.name) +
     line('연락처', a.phone) +
     line('상품', a.package_type) +
     line('희망일', [a.departure_date, a.return_date].filter(Boolean).join(' ~ ')) +
-    line('요청', a.requests) +
+    (a.quote_text ? `\n${escapeHtml(a.quote_text)}\n\n` : line('요청', a.requests)) +
     line('예약번호', a.reservation_no) +
     `\n관리자: https://gluxtour.com/admin`
   return sendTelegram(text)

@@ -97,6 +97,22 @@ footer a{color:var(--gold-b)}
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const jstr = s => JSON.stringify(s)
 
+// 공통 견적 문의 폼(public/inquiry.js)의 페이지별 기본 선택값
+const INQUIRY = {
+  'arima-onsen': { wishes: '온천·료칸', cities: '아리마' },
+  'kansai-golf': { wishes: '골프' },
+  'kobe-food': { wishes: '맛집투어', cities: '고베' },
+  'kyoto-ryokan': { wishes: '온천·료칸', cities: '교토' },
+  'nara-family': { wishes: '관광·명소', cities: '나라' },
+  'osaka-family': { companions: '가족', cities: '오사카' },
+  'osaka-golf': { wishes: '골프', cities: '오사카' },
+  'shirahama-onsen': { wishes: '온천·료칸', cities: '시라하마' }
+}
+function inquiryMount(p) {
+  const data = { form: 'tour', package: p.kw, ...(INQUIRY[p.slug] || {}) }
+  return '<div data-inquiry' + Object.entries(data).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('') + '></div>'
+}
+
 function render(p) {
   const url = `https://gluxtour.com/tour/${p.slug}/`
   const areas = p.areas.map(a => `    <div class="card"><div class="pin">${a.pin}</div><h3>${a.h3}</h3><p>${a.p}</p></div>`).join('\n')
@@ -164,6 +180,7 @@ ${faqLd}
 <style>
 ${STYLE}
 </style>
+<link rel="stylesheet" href="/inquiry.css">
 </head>
 <body>
 
@@ -233,46 +250,16 @@ ${faqHtml}
   <div class="wrap">
     <h2>지금 무료 상담을 시작하세요</h2>
     <p>${esc(p.ctaSub)}</p>
-    <div class="lform">
-      <div id="lfArea">
-        <label>이름 *</label><input type="text" id="lN" placeholder="홍길동">
-        <label>연락처 *</label><input type="tel" id="lP" placeholder="010-0000-0000">
-        <label>여행 일정 (선택)</label>
-        <div class="row2"><input type="date" id="lCI"><input type="date" id="lCO"></div>
-        <label>인원 (선택)</label><input type="text" id="lPpl" placeholder="예: 성인 2명, 아동 1명">
-        <label>메모 (선택)</label><textarea id="lM" placeholder="희망 일정 · 예산 · 요청사항을 편하게 적어주세요"></textarea>
-        <button id="lBtn" onclick="submitLead()">무료 상담 신청하기</button>
-        <div class="note">접수 후 24시간 내 연락드립니다 · 상담 무료</div>
-      </div>
-      <div class="ok" id="lOk"><h3>상담 신청 완료</h3><p>24시간 내 연락드리겠습니다.</p></div>
-    </div>
+    ${inquiryMount(p)}
     <div class="hero-cta" style="justify-content:center;margin-top:20px">
       
     </div>
   </div>
 </section>
 
-<script>
-async function submitLead(){
-  var n=document.getElementById('lN').value.trim();
-  var p=document.getElementById('lP').value.trim();
-  if(!n||!p){alert('이름과 연락처는 필수입니다.');return;}
-  var ci=document.getElementById('lCI').value, co=document.getElementById('lCO').value;
-  var ppl=document.getElementById('lPpl').value.trim(), memo=document.getElementById('lM').value.trim();
-  var requests=[ppl,memo].filter(Boolean).join(' / ');
-  var btn=document.getElementById('lBtn'); btn.disabled=true; btn.textContent='신청 중...';
-  try{
-    var res=await fetch('https://gluxtour.com/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name:n,phone:p,departure_date:ci||'미정',return_date:co||'미정',package_type:${jstr(p.kw)},requests:requests||null})});
-    if(res.ok){if(window.gtag)gtag('event','generate_lead',{form:'tour',page:document.title});document.getElementById('lfArea').style.display='none';document.getElementById('lOk').style.display='block';}
-    else{var j=await res.json().catch(function(){return{};});alert('오류: '+(j.error||'다시 시도해주세요.'));btn.disabled=false;btn.textContent='무료 상담 신청하기';}
-  }catch(e){document.getElementById('lfArea').style.display='none';document.getElementById('lOk').style.display='block';}
-}
-(function(){var t=new Date().toISOString().split('T')[0];var a=document.getElementById('lCI'),b=document.getElementById('lCO');if(a)a.setAttribute('min',t);if(b)b.setAttribute('min',t);})();
-</script>
-
 <footer>© 2024 GLUX Tour · 오사카·간사이 현지 직영 여행사 · <a href="https://gluxtour.com/">gluxtour.com</a> · <a href="/about/">회사소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></footer>
 
+<script src="/inquiry.js" defer></script>
 <script src="/site-config.js" defer></script>
 </body>
 </html>

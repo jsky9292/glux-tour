@@ -54,11 +54,11 @@ h2 b{color:var(--goldd)}
 .day .d{font-size:14.5px;color:var(--sub);line-height:1.6}.day .d b{color:var(--ink)}
 .care{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
 .care .c{border:1px solid var(--line);border-radius:14px;padding:18px}
-.care .c .ic{font-size:22px}.care .c b{display:block;font-size:16px;margin:8px 0 5px}.care .c span{color:var(--sub);font-size:14px;line-height:1.65}
+.care .c .ic{color:var(--goldd);line-height:0;margin-bottom:12px}.ic svg{width:28px;height:28px}.care .c b{display:block;font-size:16px;margin:8px 0 5px}.care .c span{color:var(--sub);font-size:14px;line-height:1.65}
 .diff{margin-top:8px}
 .diff .d{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
 .diff .d:first-child{border-top:none}
-.diff .d .k{flex:0 0 34px;height:34px;border-radius:9px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px}
+.diff .d .k{flex:0 0 34px;height:34px;border-radius:9px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--goldd)}.diff .d .k svg{width:20px;height:20px}
 .diff .d .x b{font-size:16px}.diff .d .x p{color:var(--sub);font-size:14.5px;margin-top:2px}
 .scen{background:var(--paper);border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:20px 22px;margin-top:12px}
 .scen h4{font-size:15px;color:var(--goldd);font-weight:800;margin-bottom:8px}
@@ -94,10 +94,11 @@ footer a{color:var(--gold-b)}
 .sticky .g{background:linear-gradient(135deg,#e0bd6e,#b98a3e);color:#231a08}
 @media(max-width:640px){.pain,.care{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/inquiry.css">
 </head>
 <body>
 <div class="topbar"><div class="wrap"><a href="https://gluxtour.com/" class="brand">GL<span>U</span>X</a><a href="https://gluxtour.com/" class="home">← GLUX 홈</a></div></div>
-<a href="#form" style="display:block;background:linear-gradient(90deg,#8a3b1e,#b9541f,#c9791f);color:#fff;text-align:center;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.5" onclick="if(window.gtag)gtag('event','cta_click',{from:'autumn_banner',concept:'golf'})">🍁 <b style="color:#ffe6b0">가을은 골프 최적 시즌</b> · 명문 코스 티오프를 미리 선점하세요 →</a>
+<a href="#form" style="display:block;background:linear-gradient(90deg,#8a3b1e,#b9541f,#c9791f);color:#fff;text-align:center;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.5" onclick="if(window.gtag)gtag('event','cta_click',{from:'autumn_banner',concept:'golf'})"><b style="color:#ffe6b0">가을은 골프 최적 시즌</b> · 명문 코스 티오프를 미리 선점하세요 →</a>
 
 <header class="hero"><div class="wrap">
   <span class="eyebrow">간사이 골프여행 · 프라이빗 A to Z 케어</span>
@@ -145,19 +146,19 @@ footer a{color:var(--gold-b)}
   <section>
     <h2>부킹부터 송영까지, <b>이걸 다 합니다</b></h2>
     <div class="care">
-      <div class="c"><div class="ic">⛳</div><b>명문 코스 부킹 대행</b><span>일본어 전화·현지 회원제로 막히는 인기 코스까지 현지 네트워크로 직접 잡습니다.</span></div>
-      <div class="c"><div class="ic">🚐</div><b>전용차량 이동·픽업</b><span>시외 골프장 새벽 픽업부터 공항 송영까지. 골프백·짐 걱정 없이.</span></div>
-      <div class="c"><div class="ic">💴</div><b>그린피·시즌 안내</b><span>평일·시즌별 요금을 비교해 같은 코스를 더 저렴하게 치도록 짭니다.</span></div>
-      <div class="c"><div class="ic">🗣️</div><b>매너·복장·통역</b><span>점심 의무·드레스코드·클럽하우스 매너를 미리 안내하고 현장 통역까지.</span></div>
+      <div class="c"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 8 6-3-6-3v10"/><path d="m8 11.99-5.5 3.14a1 1 0 0 0 0 1.74l8.5 4.86a2 2 0 0 0 2 0l8.5-4.86a1 1 0 0 0 0-1.74L16 12"/><path d="m6.49 12.85 11.02 6.3"/><path d="M17.51 12.85 6.5 19.15"/></svg></div><b>명문 코스 부킹 대행</b><span>일본어 전화·현지 회원제로 막히는 인기 코스까지 현지 네트워크로 직접 잡습니다.</span></div>
+      <div class="c"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6v5a1 1 0 0 0 1 1h6.102a1 1 0 0 1 .712.298l.898.91a1 1 0 0 1 .288.702V17a1 1 0 0 1-1 1h-3"/><path d="M5 18H3a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h12c1.1 0 2.1.8 2.4 1.8l1.176 4.2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><b>전용차량 이동·픽업</b><span>시외 골프장 새벽 픽업부터 공항 송영까지. 골프백·짐 걱정 없이.</span></div>
+      <div class="c"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div><b>그린피·시즌 안내</b><span>평일·시즌별 요금을 비교해 같은 코스를 더 저렴하게 치도록 짭니다.</span></div>
+      <div class="c"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div><b>매너·복장·통역</b><span>점심 의무·드레스코드·클럽하우스 매너를 미리 안내하고 현장 통역까지.</span></div>
     </div>
   </section>
 
   <section>
     <h2>왜 <b>GLUX</b>인가 — 구체적 차이</h2>
     <div class="diff">
-      <div class="d"><div class="k">⛳</div><div class="x"><b>부킹이 곧 실력 — 현지 네트워크</b><p>외국인 개인이 잡기 힘든 인기·명문 코스의 티오프까지 현지에서 직접 확보합니다.</p></div></div>
-      <div class="d"><div class="k">💰</div><div class="x"><b>대행 마진 없는 현지 직영</b><p>한국 대행사 없이 현지 가격 그대로. 그린피·차량·캐디 견적을 투명하게 드립니다.</p></div></div>
-      <div class="d"><div class="k">🍶</div><div class="x"><b>골프 + 미식·관광 결합</b><p>라운딩 외 시간을 와규·온천·관광으로 알차게. 골프만이 아닌 여행으로 설계합니다.</p></div></div>
+      <div class="d"><div class="k"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 8 6-3-6-3v10"/><path d="m8 11.99-5.5 3.14a1 1 0 0 0 0 1.74l8.5 4.86a2 2 0 0 0 2 0l8.5-4.86a1 1 0 0 0 0-1.74L16 12"/><path d="m6.49 12.85 11.02 6.3"/><path d="M17.51 12.85 6.5 19.15"/></svg></div><div class="x"><b>부킹이 곧 실력 — 현지 네트워크</b><p>외국인 개인이 잡기 힘든 인기·명문 코스의 티오프까지 현지에서 직접 확보합니다.</p></div></div>
+      <div class="d"><div class="k"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></div><div class="x"><b>대행 마진 없는 현지 직영</b><p>한국 대행사 없이 현지 가격 그대로. 그린피·차량·캐디 견적을 투명하게 드립니다.</p></div></div>
+      <div class="d"><div class="k"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></svg></div><div class="x"><b>골프 + 미식·관광 결합</b><p>라운딩 외 시간을 와규·온천·관광으로 알차게. 골프만이 아닌 여행으로 설계합니다.</p></div></div>
     </div>
   </section>
 
@@ -192,18 +193,7 @@ footer a{color:var(--gold-b)}
     <h2>골프 일정, <b>무료로 짜드릴게요</b></h2>
     <p>인원·희망 코스(또는 지역)·날짜만 남겨주세요. 24시간 내에 부킹 가능 코스와 견적을 보내드립니다.</p>
     
-    <div class="form">
-      <div id="lfArea">
-        <div style="font-size:14px;font-weight:700;color:var(--mist);text-align:center;margin-bottom:12px">또는 여기에 남겨주세요</div>
-        <label>이름 *</label><input type="text" id="lN" placeholder="홍길동">
-        <label>연락처 *</label><input type="tel" id="lP" placeholder="010-0000-0000">
-        <label>희망 여행 시기 (선택)</label><div class="r2"><input type="date" id="lCI"><input type="date" id="lCO"></div>
-        <label>인원·희망 코스·요청 (선택)</label><textarea id="lM" placeholder="예: 4명, 2박3일 2라운드 희망, 오사카 근교 명문 코스, 와규 저녁 포함"></textarea>
-        <button class="btn btn-g" id="lBtn" onclick="submitLead()">무료 견적 신청하기</button>
-        <div class="nt">상담·견적 무료 · 접수 후 24시간 내 연락</div>
-      </div>
-      <div class="ok" id="lOk"><div class="ic">✓</div><h3>견적 신청이 접수됐어요!</h3><p>담당자가 확인 후 <b>24시간 내</b>에 연락드릴게요.</p></div>
-    </div>
+    <div data-inquiry data-form="golf" data-package="골프여행 A-to-Z 케어 견적" data-wishes="골프"></div>
   </div>
 </div>
 
@@ -214,21 +204,7 @@ footer a{color:var(--gold-b)}
   <a href="#form" class="g" onclick="if(window.gtag)gtag('event','cta_click',{from:'sticky',concept:'golf'})">무료 견적 신청</a>
 </div>
 
-<script>
-async function submitLead(){
-  var n=document.getElementById('lN').value.trim(), p=document.getElementById('lP').value.trim();
-  if(!n||!p){alert('이름과 연락처는 필수예요.');return;}
-  var ci=document.getElementById('lCI').value, co=document.getElementById('lCO').value, memo=document.getElementById('lM').value.trim();
-  var btn=document.getElementById('lBtn'); btn.disabled=true; btn.textContent='접수 중...';
-  try{
-    var res=await fetch('https://gluxtour.com/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name:n,phone:p,departure_date:ci||'미정',return_date:co||'미정',package_type:'골프여행 A-to-Z 케어 견적',requests:memo||null})});
-    if(res.ok){if(window.gtag)gtag('event','generate_lead',{form:'golf'});document.getElementById('lfArea').style.display='none';document.getElementById('lOk').style.display='block';document.getElementById('lOk').scrollIntoView({behavior:'smooth',block:'center'});}
-    else{var jr=await res.json().catch(function(){return{};});alert('오류: '+(jr.error||'다시 시도해주세요.'));btn.disabled=false;btn.textContent='무료 견적 신청하기';}
-  }catch(e){document.getElementById('lfArea').style.display='none';document.getElementById('lOk').style.display='block';}
-}
-(function(){var t=new Date().toISOString().split('T')[0];['lCI','lCO'].forEach(function(id){var el=document.getElementById(id);if(el)el.setAttribute('min',t);});})();
-</script>
+<script src="/inquiry.js" defer></script>
 <script src="/site-config.js" defer></script>
 </body>
 </html>

@@ -160,9 +160,9 @@ table.vt{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:9px;pa
   </div>
 
   <div id="savebar">
-    <span>💾 자동저장</span>
+    <span>자동저장</span>
     <span id="savetime" style="color:#6b7280"></span>
-    <button onclick="save();toast('✅ 저장 완료!')" style="background:#166534;color:#fff;border:none;border-radius:4px;padding:2px 10px;font-size:10px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif">저장</button>
+    <button onclick="save();toast('저장 완료!')" style="background:#166534;color:#fff;border:none;border-radius:4px;padding:2px 10px;font-size:10px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif">저장</button>
   </div>
   <div id="tabs">
     <button class="tb on" onclick="stab(this,'s1')">예약정보</button>
@@ -186,7 +186,7 @@ table.vt{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:9px;pa
         <div class="f"><label>연락처</label><input id="rct" value="" oninput="ri()"></div>
         <div class="f">
           <label>여행 날짜</label>
-          <input id="rdt" value="" placeholder="📅 클릭하여 날짜 선택" readonly
+          <input id="rdt" value="" placeholder="클릭하여 날짜 선택" readonly
             onclick="openCalModal()" class="date-input-btn">
         </div>
       </div>
@@ -230,11 +230,11 @@ table.vt{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:9px;pa
 
   </div>
   <div id="acts">
-    <button class="act ap" onclick="doPrint()">🖨️ PDF</button>
-    <button class="act as" onclick="dlWord()">📄 Word</button>
-    <button class="act ab" id="save-db-btn" onclick="saveToAPI()" style="display:none">💾 DB 저장</button>
-    <button class="act ae" id="send-email-btn" onclick="sendEmail()" style="display:none">✉️ 이메일</button>
-    <button class="act ar" onclick="resetAll()">🗑️</button>
+    <button class="act ap" onclick="doPrint()">PDF</button>
+    <button class="act as" onclick="dlWord()">Word</button>
+    <button class="act ab" id="save-db-btn" onclick="saveToAPI()" style="display:none">DB 저장</button>
+    <button class="act ae" id="send-email-btn" onclick="sendEmail()" style="display:none">이메일</button>
+    <button class="act ar" onclick="resetAll()">초기화</button>
   </div>
 </div>
 
@@ -262,9 +262,9 @@ table.vt{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:9px;pa
     </div>
     <div class="cw" style="margin-bottom:6px">
       <div class="ch">
-        <button class="cn" onclick="calPrev()">◀</button>
+        <button class="cn" onclick="calPrev()" aria-label="이전 달">‹</button>
         <span id="caltitle"></span>
-        <button class="cn" onclick="calNext()">▶</button>
+        <button class="cn" onclick="calNext()" aria-label="다음 달">›</button>
       </div>
       <div class="cg" id="calgrid"></div>
     </div>
@@ -321,7 +321,7 @@ async function loadFromAPI() {
 
   try {
     const r = await fetch(`/api/applications/${APP_ID}`)
-    if (!r.ok) { toast('❌ 신청 데이터를 불러오지 못했습니다.'); return }
+    if (!r.ok) { toast('신청 데이터를 불러오지 못했습니다.'); return }
     currentApp = await r.json()
 
     // 배너 표시
@@ -380,14 +380,14 @@ async function loadFromAPI() {
     }
 
     render()
-    toast(`✅ ${currentApp.name}님 신청 데이터 로드 완료`)
+    toast(`${currentApp.name}님 신청 데이터 로드 완료`)
   } catch (err) {
-    toast('❌ 데이터 로드 오류: ' + err.message)
+    toast('데이터 로드 오류: ' + err.message)
   }
 }
 
 async function saveToAPI() {
-  if (!APP_ID) { toast('❌ DB 연동 모드가 아닙니다.'); return }
+  if (!APP_ID) { toast('DB 연동 모드가 아닙니다.'); return }
   const btn = $('save-db-btn')
   btn.textContent = '저장 중...'
   btn.disabled = true
@@ -436,11 +436,11 @@ async function saveToAPI() {
     if (!r2.ok) throw new Error('바우처 저장 실패')
 
     save() // localStorage도 동기화
-    toast('✅ DB에 저장되었습니다!')
+    toast('DB에 저장되었습니다!')
   } catch (err) {
-    toast('❌ ' + err.message)
+    toast('' + err.message)
   } finally {
-    btn.textContent = '💾 DB 저장'
+    btn.textContent = 'DB 저장'
     btn.disabled = false
   }
 }
@@ -460,11 +460,11 @@ async function sendEmail() {
     const r = await fetch(`/api/vouchers/${APP_ID}/send`, { method: 'POST' })
     const d = await r.json()
     if (!r.ok) throw new Error(d.error)
-    toast('✉️ 이메일이 발송되었습니다!')
+    toast('이메일이 발송되었습니다!')
   } catch (err) {
     alert('이메일 발송 실패: ' + err.message)
   } finally {
-    btn.textContent = '✉️ 이메일'
+    btn.textContent = '이메일'
     btn.disabled = false
   }
 }
@@ -582,7 +582,7 @@ function pickDate(dt) {
     nights=Math.round((endDt-startDt)/86400000)
     $('rdt').value=fmt(startDt)+' ~ '+fmt(endDt); $('rdt').classList.add('filled')
     const si=$('selinfo'); si.style.display='block'
-    si.textContent='📅 '+fmt(startDt)+' ~ '+fmt(endDt)+' ('+nights+'박'+(nights+1)+'일)'
+    si.textContent=''+fmt(startDt)+' ~ '+fmt(endDt)+' ('+nights+'박'+(nights+1)+'일)'
     document.querySelectorAll('#cal-modal .tbn').forEach(b=>b.classList.toggle('on',parseInt(b.dataset.n)===nights))
     genDays(); buildCal(); ri()
     setTimeout(closeCalModal,600)
@@ -597,7 +597,7 @@ function setNightsShortcut(n,btn){
     endDt=new Date(startDt.getTime()+n*86400000); calStep=0
     $('rdt').value=fmt(startDt)+' ~ '+fmt(endDt); $('rdt').classList.add('filled')
     const si=$('selinfo'); si.style.display='block'
-    si.textContent='📅 '+fmt(startDt)+' ~ '+fmt(endDt)+' ('+nights+'박'+(nights+1)+'일)'
+    si.textContent=''+fmt(startDt)+' ~ '+fmt(endDt)+' ('+nights+'박'+(nights+1)+'일)'
     genDays(); buildCal(); ri()
     setTimeout(closeCalModal,400)
   }
@@ -621,7 +621,7 @@ function buildDays(){
     const c=document.createElement('div'); c.className='dc'
     c.innerHTML=`
       <div class="dch">
-        <span class="dct" onclick="scrollToDay(${di})" style="cursor:pointer">📅 ${di+1}일차 — ${d.date}</span>
+        <span class="dct" onclick="scrollToDay(${di})" style="cursor:pointer">${di+1}일차 — ${d.date}</span>
         <button class="bdd" onclick="delDay(${di})">삭제</button>
       </div>
       <div class="f"><label>날짜</label><input value="${d.date}" oninput="days[${di}].date=this.value;ri()"></div>
@@ -868,7 +868,7 @@ async function dlWord(){
   const dt=new Date().toLocaleDateString('ko-KR',{year:'2-digit',month:'2-digit',day:'2-digit'}).replace(/\.\s?/g,'').replace(/\s/g,'')
   const filename='GLUX_'+nm+'_'+dt+'.docx'
   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)
-  toast('📄 Word 저장 완료: '+filename)
+  toast('Word 저장 완료: '+filename)
 }
 
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
@@ -892,7 +892,7 @@ if(APP_ID){
   // 독립 모드: localStorage에서 로드
   const restored=load()
   if(restored){
-    if(startDt){calY=startDt.getFullYear();calM=startDt.getMonth();const si=$('selinfo');si.style.display='block';si.textContent=endDt?'📅 '+fmt(startDt)+' ~ '+fmt(endDt)+' ('+nights+'박'+(nights+1)+'일)':'📅 '+fmt(startDt);$('rdt').classList.add('filled')}
+    if(startDt){calY=startDt.getFullYear();calM=startDt.getMonth();const si=$('selinfo');si.style.display='block';si.textContent=endDt?''+fmt(startDt)+' ~ '+fmt(endDt)+' ('+nights+'박'+(nights+1)+'일)':''+fmt(startDt);$('rdt').classList.add('filled')}
     render()
     const t=new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})
     $('savetime').textContent='마지막 저장: '+t

@@ -54,11 +54,11 @@ h2 b{color:var(--goldd)}
 .day .d{font-size:14.5px;color:var(--sub);line-height:1.6}.day .d b{color:var(--ink)}
 .care{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
 .care .c{border:1px solid var(--line);border-radius:14px;padding:18px}
-.care .c .ic{font-size:22px}.care .c b{display:block;font-size:16px;margin:8px 0 5px}.care .c span{color:var(--sub);font-size:14px;line-height:1.65}
+.care .c .ic{color:var(--goldd);line-height:0;margin-bottom:12px}.ic svg{width:28px;height:28px}.care .c b{display:block;font-size:16px;margin:8px 0 5px}.care .c span{color:var(--sub);font-size:14px;line-height:1.65}
 .diff{margin-top:8px}
 .diff .d{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
 .diff .d:first-child{border-top:none}
-.diff .d .k{flex:0 0 34px;height:34px;border-radius:9px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px}
+.diff .d .k{flex:0 0 34px;height:34px;border-radius:9px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--goldd)}.diff .d .k svg{width:20px;height:20px}
 .diff .d .x b{font-size:16px}.diff .d .x p{color:var(--sub);font-size:14.5px;margin-top:2px}
 .scen{background:var(--paper);border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:20px 22px;margin-top:12px}
 .scen h4{font-size:15px;color:var(--goldd);font-weight:800;margin-bottom:8px}
@@ -94,10 +94,11 @@ footer a{color:var(--gold-b)}
 .sticky .g{background:linear-gradient(135deg,#e0bd6e,#b98a3e);color:#231a08}
 @media(max-width:640px){.pain,.care{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/inquiry.css">
 </head>
 <body>
 <div class="topbar"><div class="wrap"><a href="https://gluxtour.com/" class="brand">GL<span>U</span>X</a><a href="https://gluxtour.com/" class="home">← GLUX 홈</a></div></div>
-<a href="#form" style="display:block;background:linear-gradient(90deg,#8a3b1e,#b9541f,#c9791f);color:#fff;text-align:center;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.5" onclick="if(window.gtag)gtag('event','cta_click',{from:'autumn_banner',concept:'parents'})">🍁 <b style="color:#ffe6b0">가을 단풍·온천 여행</b> · 좋은 온천 료칸을 미리 선점하세요 →</a>
+<a href="#form" style="display:block;background:linear-gradient(90deg,#8a3b1e,#b9541f,#c9791f);color:#fff;text-align:center;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.5" onclick="if(window.gtag)gtag('event','cta_click',{from:'autumn_banner',concept:'parents'})"><b style="color:#ffe6b0">가을 단풍·온천 여행</b> · 좋은 온천 료칸을 미리 선점하세요 →</a>
 
 <header class="hero"><div class="wrap">
   <span class="eyebrow">부모님 효도여행 · 프라이빗 A to Z 케어</span>
@@ -150,19 +151,19 @@ footer a{color:var(--gold-b)}
   <section>
     <h2>공항 픽업부터 송영까지, <b>이걸 다 합니다</b></h2>
     <div class="care">
-      <div class="c"><div class="ic">🧭</div><b>완만한 동선 설계</b><span>계단·긴 도보·환승을 피하고, 낮 휴식을 넣어 무리 없이 짭니다.</span></div>
-      <div class="c"><div class="ic">♨️</div><b>온천·대욕장 케어</b><span>여독을 푸는 온천 호텔·아리마 온천으로 부모님 만족도를 높입니다.</span></div>
-      <div class="c"><div class="ic">🚐</div><b>전용차량 픽업·이동·송영</b><span>문 앞에서 문 앞으로. 계단·환승·짐 부담이 사라집니다.</span></div>
-      <div class="c"><div class="ic">🗣️</div><b>예약·통역·속도 조절</b><span>예약·주문·응대를 대신하고, 부모님 속도에 맞춰 천천히 안내합니다.</span></div>
+      <div class="c"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/></svg></div><b>완만한 동선 설계</b><span>계단·긴 도보·환승을 피하고, 낮 휴식을 넣어 무리 없이 짭니다.</span></div>
+      <div class="c"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4 8 6"/><path d="M17 19v2"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></div><b>온천·대욕장 케어</b><span>여독을 푸는 온천 호텔·아리마 온천으로 부모님 만족도를 높입니다.</span></div>
+      <div class="c"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6v5a1 1 0 0 0 1 1h6.102a1 1 0 0 1 .712.298l.898.91a1 1 0 0 1 .288.702V17a1 1 0 0 1-1 1h-3"/><path d="M5 18H3a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h12c1.1 0 2.1.8 2.4 1.8l1.176 4.2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><b>전용차량 픽업·이동·송영</b><span>문 앞에서 문 앞으로. 계단·환승·짐 부담이 사라집니다.</span></div>
+      <div class="c"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div><b>예약·통역·속도 조절</b><span>예약·주문·응대를 대신하고, 부모님 속도에 맞춰 천천히 안내합니다.</span></div>
     </div>
   </section>
 
   <section>
     <h2>왜 <b>GLUX</b>인가 — 구체적 차이</h2>
     <div class="diff">
-      <div class="d"><div class="k">🧓</div><div class="x"><b>'많이'가 아니라 '편하게'</b><p>하루 1~2곳, 낮 휴식 포함. 부모님이 지치지 않게 짜는 게 20년 노하우입니다.</p></div></div>
-      <div class="d"><div class="k">♨️</div><div class="x"><b>온천·완만 동선에 최적화</b><p>계단 적은 평지 코스, 대욕장 호텔, 엘리베이터 전망대까지 계산해 설계합니다.</p></div></div>
-      <div class="d"><div class="k">💰</div><div class="x"><b>대행 마진 없는 현지 직영</b><p>중간 대행 없이 현지 가격 그대로. 전용차량·가이드·예약을 투명하게 견적합니다.</p></div></div>
+      <div class="d"><div class="k"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg></div><div class="x"><b>'많이'가 아니라 '편하게'</b><p>하루 1~2곳, 낮 휴식 포함. 부모님이 지치지 않게 짜는 게 20년 노하우입니다.</p></div></div>
+      <div class="d"><div class="k"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4 8 6"/><path d="M17 19v2"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></div><div class="x"><b>온천·완만 동선에 최적화</b><p>계단 적은 평지 코스, 대욕장 호텔, 엘리베이터 전망대까지 계산해 설계합니다.</p></div></div>
+      <div class="d"><div class="k"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></div><div class="x"><b>대행 마진 없는 현지 직영</b><p>중간 대행 없이 현지 가격 그대로. 전용차량·가이드·예약을 투명하게 견적합니다.</p></div></div>
     </div>
   </section>
 
@@ -197,18 +198,7 @@ footer a{color:var(--gold-b)}
     <h2>부모님 일정, <b>무료로 짜드릴게요</b></h2>
     <p>인원·부모님 연세·건강 상태·희망 시기만 남겨주세요. 24시간 내에 완만한 맞춤 일정과 견적을 보내드립니다.</p>
     
-    <div class="form">
-      <div id="lfArea">
-        <div style="font-size:14px;font-weight:700;color:var(--mist);text-align:center;margin-bottom:12px">또는 여기에 남겨주세요</div>
-        <label>이름 *</label><input type="text" id="lN" placeholder="홍길동">
-        <label>연락처 *</label><input type="tel" id="lP" placeholder="010-0000-0000">
-        <label>희망 여행 시기 (선택)</label><div class="r2"><input type="date" id="lCI"><input type="date" id="lCO"></div>
-        <label>인원·부모님 상태·요청 (선택)</label><textarea id="lM" placeholder="예: 부모님 2분(70대, 무릎 불편) + 자녀 2, 온천 포함 3박4일, 많이 안 걷는 코스 희망"></textarea>
-        <button class="btn btn-g" id="lBtn" onclick="submitLead()">무료 견적 신청하기</button>
-        <div class="nt">상담·견적 무료 · 접수 후 24시간 내 연락</div>
-      </div>
-      <div class="ok" id="lOk"><div class="ic">✓</div><h3>견적 신청이 접수됐어요!</h3><p>담당자가 확인 후 <b>24시간 내</b>에 연락드릴게요.</p></div>
-    </div>
+    <div data-inquiry data-form="parents" data-package="부모님 효도여행 A-to-Z 케어 견적" data-wishes="온천·료칸" data-companions="부모님 효도"></div>
   </div>
 </div>
 
@@ -219,21 +209,7 @@ footer a{color:var(--gold-b)}
   <a href="#form" class="g" onclick="if(window.gtag)gtag('event','cta_click',{from:'sticky',concept:'parents'})">무료 견적 신청</a>
 </div>
 
-<script>
-async function submitLead(){
-  var n=document.getElementById('lN').value.trim(), p=document.getElementById('lP').value.trim();
-  if(!n||!p){alert('이름과 연락처는 필수예요.');return;}
-  var ci=document.getElementById('lCI').value, co=document.getElementById('lCO').value, memo=document.getElementById('lM').value.trim();
-  var btn=document.getElementById('lBtn'); btn.disabled=true; btn.textContent='접수 중...';
-  try{
-    var res=await fetch('https://gluxtour.com/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name:n,phone:p,departure_date:ci||'미정',return_date:co||'미정',package_type:'부모님 효도여행 A-to-Z 케어 견적',requests:memo||null})});
-    if(res.ok){if(window.gtag)gtag('event','generate_lead',{form:'parents'});document.getElementById('lfArea').style.display='none';document.getElementById('lOk').style.display='block';document.getElementById('lOk').scrollIntoView({behavior:'smooth',block:'center'});}
-    else{var jr=await res.json().catch(function(){return{};});alert('오류: '+(jr.error||'다시 시도해주세요.'));btn.disabled=false;btn.textContent='무료 견적 신청하기';}
-  }catch(e){document.getElementById('lfArea').style.display='none';document.getElementById('lOk').style.display='block';}
-}
-(function(){var t=new Date().toISOString().split('T')[0];['lCI','lCO'].forEach(function(id){var el=document.getElementById(id);if(el)el.setAttribute('min',t);});})();
-</script>
+<script src="/inquiry.js" defer></script>
 <script src="/site-config.js" defer></script>
 </body>
 </html>

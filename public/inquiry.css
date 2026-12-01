@@ -1,0 +1,67 @@
+/* GLUX 공통 견적 문의 폼 (inquiry.js와 한 쌍). 페이지별 폼 CSS와 섞이지 않게 .gx로만 범위를 잡는다. */
+.gx{--gx-gold:#b98a3e;--gx-deep:#8a6427;--gx-ink:#141720;--gx-sub:#4a4f5c;--gx-line:#dcd8cf;
+  max-width:500px;margin:28px auto 0;padding:26px 22px;background:#fff;border-radius:14px;text-align:left;
+  color:var(--gx-ink);font-family:Pretendard,'Noto Sans KR',sans-serif;font-size:15px;line-height:1.6;letter-spacing:0;word-break:keep-all;scroll-margin-top:84px}
+.modal .gx{margin:0;padding:0;max-width:none;border-radius:0}
+.gx *{box-sizing:border-box}
+.gx [hidden]{display:none!important}
+.gx-title{font-size:20px;font-weight:800;line-height:1.4;margin-bottom:4px}
+.gx-lead{font-size:14px;color:var(--gx-sub);margin-bottom:22px}
+.gx-q{margin-bottom:22px}
+.gx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.gx .gx-chip{width:auto;min-height:44px;margin:0;padding:9px 14px;border:1px solid var(--gx-line);border-radius:8px;background:#fff;
+  color:var(--gx-ink);font:inherit;font-size:15px;font-weight:500;line-height:1.5;cursor:pointer;transition:background .15s,border-color .15s}
+.gx .gx-chip[aria-pressed=true]{background:var(--gx-ink);border-color:var(--gx-ink);color:#fff}
+.gx-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.gx .gx-grid .gx-chip{padding:9px 2px;text-align:center}
+.gx .gx-tog .gx-chip,.gx .gx-tog .gx-chip[aria-pressed=true]{display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:var(--gx-ink);font-size:14px;font-weight:400}
+.gx-tog .gx-chip::before{content:'';width:18px;height:18px;border:1px solid #8b8678;border-radius:4px;background:#fff;box-sizing:border-box}
+.gx-tog .gx-chip[aria-pressed=true]::before{border:5px solid var(--gx-ink)}
+.gx input[type=text],.gx input[type=tel],.gx input[type=date],.gx textarea{display:block;width:100%;min-height:46px;margin:0;padding:11px 13px;
+  border:1px solid var(--gx-line);border-radius:8px;background:#fff;color:var(--gx-ink);font:inherit;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.gx textarea{min-height:84px;resize:vertical}
+.gx input:focus,.gx textarea:focus{border-color:var(--gx-deep)}
+.gx button:focus-visible,.gx a:focus-visible,.gx input:focus-visible{outline:2px solid var(--gx-deep);outline-offset:2px}
+.gx-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gx-row>div{min-width:0}
+.gx-lb{display:block;font-size:13px;color:var(--gx-sub);margin:0 0 4px}
+.gx-note{font-size:13px;color:var(--gx-sub);margin-top:8px}
+.gx-note b{color:var(--gx-deep)}
+.gx-cnt{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eeebe4}
+.gx-cnt span{font-size:13px;color:var(--gx-sub);margin-left:6px}
+.gx-step{display:flex;align-items:center;gap:6px}
+.gx .gx-step button{width:44px;height:44px;margin:0;padding:0;border:1px solid var(--gx-line);border-radius:8px;background:#fff;color:var(--gx-ink);font:inherit;font-size:20px;line-height:1;cursor:pointer}
+.gx-step output{min-width:28px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.gx-consent{margin-bottom:16px;border:1px solid var(--gx-line);border-radius:8px}
+.gx-agree{display:flex;align-items:center}
+.gx .gx-agree input{flex:none;width:22px;height:22px;margin:0 0 0 14px;accent-color:var(--gx-ink);cursor:pointer}
+.gx .gx-agree-t{display:flex;flex:1;align-items:center;justify-content:space-between;gap:10px;min-height:50px;margin:0;padding:8px 14px 8px 10px;border:0;background:none;color:var(--gx-ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.gx-more{flex:none;font-size:13px;color:var(--gx-deep);text-decoration:underline}
+.gx .gx-terms{padding:14px;border-top:1px solid var(--gx-line);font-size:13px;color:var(--gx-sub)}
+.gx .gx-terms p{display:grid;grid-template-columns:76px 1fr;gap:8px;max-width:none;margin:0 0 8px;font-size:13px;font-weight:400;line-height:1.6;color:var(--gx-sub);text-align:left}
+.gx .gx-terms b{font-weight:700;color:var(--gx-ink)}
+.gx .gx-terms a{color:var(--gx-deep);text-decoration:underline}
+.gx .gx-yes{display:block;width:100%;min-height:44px;margin:12px 0 0;padding:8px;border:1px solid var(--gx-ink);border-radius:8px;background:#fff;color:var(--gx-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.gx .gx-go{display:block;width:100%;min-height:54px;margin:0;padding:14px;border:0;border-radius:10px;background:#e0bd6e;color:#231a08;font:inherit;font-size:16px;font-weight:800;cursor:pointer;transition:background .15s}
+.gx .gx-go:hover{background:#d5ae59}
+.gx .gx-go:disabled{opacity:.6;cursor:default}
+.gx .gx-skip{display:block;width:100%;min-height:44px;margin:8px 0 0;padding:8px;border:0;background:none;color:var(--gx-sub);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.gx-err{color:#b3261e;font-size:14px;font-weight:600;margin-bottom:10px}
+.gx-err:empty{display:none}
+.gx-done{padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid #eeebe4}
+@media(max-width:640px){.cend .gx{margin-left:-14px;margin-right:-14px}}
+.gx-in .sticky,.gx-in .mbar{visibility:hidden}
+@media(max-width:380px){.gx{padding:22px 16px}.gx .gx-chip{padding:9px 12px}}
+@media(max-width:480px){.gx-who{grid-template-columns:1fr}.gx .gx-row input[type=date]{padding:11px 8px}}
+.gx .gx-grid .gx-chip:last-child:nth-child(3n+2){grid-column:span 2}
+.gx .gx-grid .gx-chip:last-child:nth-child(3n+1){grid-column:span 3}
+.gx-folds{margin-bottom:22px;border:1px solid var(--gx-line);border-radius:8px}
+.gx-fold{scroll-margin-top:84px}
+.gx-fold+.gx-fold{border-top:1px solid var(--gx-line)}
+.gx .gx-fold-h{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin:0;padding:12px 14px;border:0;background:none;color:var(--gx-ink);font:inherit;text-align:left;cursor:pointer}
+.gx .gx-fold-h::after{content:'';flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border:solid var(--gx-sub);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.gx .gx-fold-h[aria-expanded=true]::after{margin-top:4px;transform:rotate(-135deg)}
+.gx-fold-t{flex:none;max-width:70%;font-weight:700}
+.gx-fold-v{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:right;font-size:14px;color:var(--gx-sub)}
+.gx-fold-v.on{font-weight:700;color:var(--gx-deep)}
+.gx-fold-p{padding:2px 14px 16px}

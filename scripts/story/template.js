@@ -180,4 +180,4 @@ ${FOOTER}
 `
 }
 
-module.exports = { renderArticle, renderHub }
+module.exports = { renderArticle, renderHub, SITE, CSS, HEAD_TAGS, HEADER, FOOTER, esc, inline, koDate, renderSection }

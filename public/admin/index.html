@@ -140,11 +140,11 @@ body{font-family:'Noto Sans KR',sans-serif;font-size:13px;background:#f0f2f5;col
   <div id="app-list"><div class="loading">불러오는 중...</div></div>
 
   <div class="left-footer">
-    <button class="btn btn-red" onclick="loadApps()" style="flex:1 1 100%">🔄 새로고침</button>
-    <a class="btn btn-gray" href="/admin/crm" target="_blank" style="flex:1">👥 견적 고객(CRM)</a>
-    <a class="btn btn-gray" href="/admin/quote" target="_blank" style="flex:1">📄 고객견적서</a>
-    <a class="btn btn-gray" href="/admin/estimate" target="_blank" style="flex:1">🧾 원가명세</a>
-    <a class="btn btn-gray" href="/" target="_blank" style="flex:1">🌐 고객사이트</a>
+    <button class="btn btn-red" onclick="loadApps()" style="flex:1 1 100%">새로고침</button>
+    <a class="btn btn-gray" href="/admin/crm" target="_blank" style="flex:1">견적 고객(CRM)</a>
+    <a class="btn btn-gray" href="/admin/quote" target="_blank" style="flex:1">고객견적서</a>
+    <a class="btn btn-gray" href="/admin/estimate" target="_blank" style="flex:1">원가명세</a>
+    <a class="btn btn-gray" href="/" target="_blank" style="flex:1">고객사이트</a>
   </div>
 </div>
 
@@ -154,9 +154,10 @@ body{font-family:'Noto Sans KR',sans-serif;font-size:13px;background:#f0f2f5;col
     <button id="mback" onclick="closeDetail()" title="목록으로">←</button>
     <div id="right-title">← 왼쪽에서 신청을 선택하세요</div>
     <div id="right-actions" style="display:none">
-      <button class="btn btn-gray btn-sm" onclick="updateStatus('confirmed')">✅ 확정</button>
-      <button class="btn btn-green btn-sm" id="email-btn" onclick="sendEmail()">✉️ 이메일 발송</button>
-      <button class="btn btn-gray btn-sm" style="color:#D9251C" onclick="deleteApp()">🗑️ 삭제</button>
+      <button class="btn btn-gray btn-sm" onclick="openQuote()">견적요청서</button>
+      <button class="btn btn-gray btn-sm" onclick="updateStatus('confirmed')">확정</button>
+      <button class="btn btn-green btn-sm" id="email-btn" onclick="sendEmail()">이메일 발송</button>
+      <button class="btn btn-gray btn-sm" style="color:#D9251C" onclick="deleteApp()">삭제</button>
     </div>
   </div>
 
@@ -202,7 +203,7 @@ async function loadApps(){
     loadStats()
     renderList(allApps)
   }catch{
-    document.getElementById('app-list').innerHTML='<div class="empty">⚠️ 서버 연결 실패</div>'
+    document.getElementById('app-list').innerHTML='<div class="empty">서버 연결 실패</div>'
   }
 }
 
@@ -221,7 +222,7 @@ function applySearch(){
 }
 
 function renderList(apps){
-  if(!apps.length){document.getElementById('app-list').innerHTML='<div class="empty">📭 신청이 없습니다</div>';return}
+  if(!apps.length){document.getElementById('app-list').innerHTML='<div class="empty">신청이 없습니다</div>';return}
   document.getElementById('app-list').innerHTML=apps.map(a=>{
     const st=STATUS[a.status]||{label:a.status,cls:''}
     return `<div class="app-card${a.id===selectedId?' active':''}" onclick="selectApp(${a.id})">
@@ -229,7 +230,7 @@ function renderList(apps){
         <span class="card-name">${a.name} <span style="font-weight:400;color:#6b7280">${a.passengers}명</span></span>
         <span class="card-right">
           <span class="badge ${st.cls}">${st.label}</span>
-          <button class="card-del" onclick="delFromList(event,${a.id})" title="신청 삭제">🗑️</button>
+          <button class="card-del" onclick="delFromList(event,${a.id})" title="신청 삭제">삭제</button>
         </span>
       </div>
       <div class="card-info">${a.phone} · ${a.departure_date}~${a.return_date}<br>${a.package_type}${a.has_voucher?' <span style="color:#D9251C;font-weight:700">·바우처✓</span>':''}</div>
@@ -253,6 +254,21 @@ function selectApp(id){
   document.body.classList.add('detail-open')
 }
 
+// 여행사 전달용 견적요청서(이름·연락처 제외)
+function openQuote(){
+  const app=allApps.find(a=>a.id===selectedId)
+  if(!app)return
+  document.getElementById('quote-text').value=app.quote_text||''
+  document.getElementById('quote-dlg').showModal()
+  document.getElementById('quote-text').setSelectionRange(0,0)
+  document.getElementById('quote-text').scrollTop=0
+}
+async function copyQuote(){
+  const box=document.getElementById('quote-text')
+  try{await navigator.clipboard.writeText(box.value);toast('견적요청서를 복사했습니다')}
+  catch(err){box.select();toast('선택된 내용을 Ctrl+C로 복사해주세요')}
+}
+
 function closeDetail(){document.body.classList.remove('detail-open')}
 
 function onFrameLoad(){
@@ -262,7 +278,7 @@ function onFrameLoad(){
 async function updateStatus(status){
   if(!selectedId)return
   await fetch(`/api/applications/${selectedId}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})})
-  toast('✅ 상태 업데이트됨')
+  toast('상태 업데이트됨')
   await loadApps()
   // 선택 유지
   document.querySelectorAll('.app-card').forEach(c=>{
@@ -279,19 +295,19 @@ async function sendEmail(){
     const r=await fetch(`/api/vouchers/${selectedId}/send`,{method:'POST'})
     const d=await r.json()
     if(!r.ok)throw new Error(d.error)
-    toast('✉️ 이메일 발송 완료!')
+    toast('이메일 발송 완료!')
     loadApps()
   }catch(err){
     alert('발송 실패: '+err.message)
   }finally{
-    btn.disabled=false;btn.textContent='✉️ 이메일 발송'
+    btn.disabled=false;btn.textContent='이메일 발송'
   }
 }
 
 async function deleteApp(){
   if(!selectedId||!confirm('이 신청을 삭제하시겠습니까?'))return
   await fetch(`/api/applications/${selectedId}`,{method:'DELETE'})
-  toast('🗑️ 삭제됨')
+  toast('삭제됨')
   selectedId=null
   document.getElementById('right-title').textContent='← 왼쪽에서 신청을 선택하세요'
   document.getElementById('right-actions').style.display='none'
@@ -304,7 +320,7 @@ async function delFromList(e,id){
   const app=allApps.find(a=>a.id===id)
   if(!confirm(`'${app?app.name:''}' 신청을 삭제하시겠습니까?`))return
   await fetch(`/api/applications/${id}`,{method:'DELETE'})
-  toast('🗑️ 삭제됨')
+  toast('삭제됨')
   if(selectedId===id){
     selectedId=null
     document.getElementById('right-title').textContent='← 왼쪽에서 신청을 선택하세요'
@@ -316,5 +332,14 @@ async function delFromList(e,id){
 
 loadApps()
 </script>
+<dialog id="quote-dlg" style="margin:auto;width:min(560px,94vw);border:1px solid #e5e7eb;border-radius:10px;padding:18px">
+  <div style="font-size:14px;font-weight:700;margin-bottom:4px">여행사 견적요청서</div>
+  <div style="font-size:12px;color:#4b5563;margin-bottom:10px">이름·연락처는 빠져 있습니다. 요청사항에 고객이 직접 적은 개인정보가 없는지 확인 후 보내세요.</div>
+  <textarea id="quote-text" style="width:100%;height:360px;box-sizing:border-box;padding:12px;border:1px solid #d1d5db;border-radius:6px;font-family:inherit;font-size:13px;line-height:1.7"></textarea>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+    <button class="btn btn-gray" onclick="document.getElementById('quote-dlg').close()">닫기</button>
+    <button class="btn btn-dark" onclick="copyQuote()">복사</button>
+  </div>
+</dialog>
 </body>
 </html>

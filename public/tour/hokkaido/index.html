@@ -123,6 +123,7 @@ footer a{color:#d9ab55}
 .sticky .call{flex:0 0 44%;background:rgba(255,255,255,.12);color:#fff}
 .sticky .go{background:linear-gradient(135deg,#e0bd6e,#b98a3e);color:#231a08}
 </style>
+<link rel="stylesheet" href="/inquiry.css">
 </head>
 <body>
 <div class="col">
@@ -251,21 +252,7 @@ footer a{color:#d9ab55}
   <h2>여름 라운딩, <b>지금이 부킹 타이밍</b></h2>
   <p class="lead">여름 시즌은 골프장 부킹이 빠르게 마감돼요.</p>
   <div class="urg">여름 성수기 부킹 마감 임박</div>
-  <div class="form">
-    <div id="lfArea">
-      <div class="ft">무료 골프 견적 받기</div>
-      <div class="fs">1분이면 신청 완료 · 24시간 내 연락</div>
-      <label>이름 *</label><input type="text" id="lN" placeholder="홍길동">
-      <label>연락처 *</label><input type="tel" id="lP" placeholder="010-0000-0000">
-      <label>희망 여행 시기 (선택)</label>
-      <div class="r2"><input type="date" id="lCI"><input type="date" id="lCO"></div>
-      <label>인원 · 라운딩 횟수 (선택)</label><input type="text" id="lPpl" placeholder="예: 4명, 2회 라운딩">
-      <label>메모 (선택)</label><textarea id="lM" placeholder="원하는 코스, 관광 비중, 온천 포함 등 편하게 적어주세요"></textarea>
-      <button class="btn btn-g" id="lBtn" onclick="submitLead()">무료 견적 신청하기</button>
-      <div class="nt">상담은 무료예요 · 부담 없이 신청하세요</div>
-    </div>
-    <div class="ok" id="lOk"><div class="ic">✓</div><h3>신청이 완료됐어요!</h3><p>담당자가 확인 후 <b>24시간 내</b>에 연락드릴게요.</p></div>
-  </div>
+  <div data-inquiry data-form="hokkaido" data-package="여름 홋카이도 골프(광고)" data-wishes="골프" data-cities="북해도" data-title="무료 골프 견적 받기"></div>
 </section>
 
 <footer>GLUX Tour<br><a href="https://gluxtour.com/">gluxtour.com</a> · <a href="/about/">회사소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></footer>
@@ -276,23 +263,7 @@ footer a{color:#d9ab55}
 </div>
 
 </div>
-<script>
-async function submitLead(){
-  var n=document.getElementById('lN').value.trim();
-  var p=document.getElementById('lP').value.trim();
-  if(!n||!p){alert('이름과 연락처는 필수예요.');return;}
-  var ci=document.getElementById('lCI').value, co=document.getElementById('lCO').value;
-  var ppl=document.getElementById('lPpl').value.trim(), memo=document.getElementById('lM').value.trim();
-  var requests=[ppl,memo].filter(Boolean).join(' / ');
-  var btn=document.getElementById('lBtn'); btn.disabled=true; btn.textContent='신청 중...';
-  try{
-    var res=await fetch('https://gluxtour.com/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name:n,phone:p,departure_date:ci||'미정',return_date:co||'미정',package_type:'여름 홋카이도 골프(광고)',requests:requests||null})});
-    if(res.ok){if(window.gtag)gtag('event','generate_lead',{form:'hokkaido',page:document.title});document.getElementById('lfArea').style.display='none';document.getElementById('lOk').style.display='block';document.getElementById('lOk').scrollIntoView({behavior:'smooth',block:'center'});}
-    else{var j=await res.json().catch(function(){return{};});alert('오류: '+(j.error||'다시 시도해주세요.'));btn.disabled=false;btn.textContent='무료 견적 신청하기';}
-  }catch(e){document.getElementById('lfArea').style.display='none';document.getElementById('lOk').style.display='block';}
-}
-</script>
+<script src="/inquiry.js" defer></script>
 <script src="/site-config.js" defer></script>
 </body>
 </html>

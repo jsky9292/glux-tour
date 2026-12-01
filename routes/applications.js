@@ -3,6 +3,9 @@ const router = express.Router()
 const db = require('../db/store')
 const { sendConfirmationEmail } = require('../utils/mailer')
 const { notifyNewApplication } = require('../utils/notify')
+const quote = require('../utils/quoteRequest')
+
+const tokenSecret = () => process.env.SUPABASE_SERVICE_KEY || ''
 
 // 전체 목록
 router.get('/', async (req, res) => {
@@ -14,7 +17,7 @@ router.get('/', async (req, res) => {
     const result = await Promise.all(apps.map(async a => {
       const cust = (await db.findOne('customers', c => c.id === a.customer_id)) || {}
       const hasVoucher = !!(await db.findOne('vouchers', v => v.application_id === a.id))
-      return { ...a, name: cust.name, phone: cust.phone, email: cust.email, has_voucher: hasVoucher }
+      return { ...a, name: cust.name, phone: cust.phone, email: cust.email, has_voucher: hasVoucher, quote_text: quote.formatQuote(a) }
     }))
     res.json(result)
   } catch (err) {
@@ -63,8 +66,12 @@ router.get('/:id', async (req, res) => {
 
 // 신규 신청
 router.post('/', async (req, res) => {
-  const { name, phone, email, package_type, departure_date, return_date, nights, passengers, requests } = req.body
+  const { name, phone, email, package_type, departure_date, return_date, nights, passengers, requests, quote: rawQuote, consent } = req.body
+  const base = quote.cleanBase(rawQuote)
 
+  if (base && consent !== true) {
+    return res.status(400).json({ error: '개인정보 수집·이용에 동의해주세요.' })
+  }
   if (!name || !phone || !package_type || !departure_date || !return_date) {
     return res.status(400).json({ error: '필수 항목(이름, 연락처, 패키지, 날짜)을 입력해주세요.' })
   }
@@ -85,11 +92,11 @@ router.post('/', async (req, res) => {
       departure_date,
       return_date,
       nights: parseInt(nights) || 0,
-      passengers: parseInt(passengers) || 1,
-      requests: requests || null,
+      passengers: (base && quote.totalPassengers(base)) || parseInt(passengers) || 1,
+      requests: requests || (base && base.memo) || null,
       channel: '홈페이지',
       status: 'pending',
-      admin_notes: null
+      admin_notes: base ? quote.serialize({ base, detail: null, consent_at: new Date().toISOString() }) : null
     })
 
     if (email && process.env.EMAIL_USER && process.env.EMAIL_PASS !== 'your_gmail_app_password_here') {
@@ -99,12 +106,43 @@ router.post('/', async (req, res) => {
 
     // 관리자 텔레그램 알림(새 문의) — 서버리스에서 끊기지 않도록 await
     try {
-      await notifyNewApplication({ name, phone, package_type, departure_date, return_date, requests, reservation_no: rno })
+      await notifyNewApplication({ name, phone, package_type, departure_date, return_date, requests, reservation_no: rno, quote_text: base && quote.formatQuote(app) })
     } catch (err) { console.error('[텔레그램 오류]', err.message) }
 
-    res.json({ id: app.id, reservation_no: rno })
+    const token = base && tokenSecret() ? quote.detailToken(app, tokenSecret()) : null
+    res.json({ id: app.id, reservation_no: rno, token })
   } catch (err) {
     console.error(err)
+    res.status(500).json({ error: '서버 오류가 발생했습니다.' })
+  }
+})
+
+// 고객이 이어서 보내는 견적 상세(2단계). 접수 때 발급한 토큰이 있어야 한다.
+router.post('/:id/details', async (req, res) => {
+  try {
+    const id = parseInt(req.params.id)
+    const detail = quote.cleanDetail(req.body.detail)
+    if (!id || !detail) return res.status(400).json({ error: '상세 항목이 없습니다.' })
+
+    const app = await db.findOne('applications', a => a.id === id)
+    if (!app || !tokenSecret() || !quote.validToken(app, req.body.token, tokenSecret())) {
+      return res.status(403).json({ error: '접수 정보를 확인할 수 없습니다.' })
+    }
+    const saved = quote.parse(app.admin_notes)
+    if (!saved || !quote.withinWindow(app)) {
+      return res.status(409).json({ error: '입력 시간이 지났습니다. 담당자가 연락드릴 때 말씀해주세요.' })
+    }
+
+    const admin_notes = quote.serialize({ ...saved, detail })
+    await db.update('applications', a => a.id === id, { admin_notes })
+
+    try {
+      await notifyNewApplication({ title: '견적 상세 추가', reservation_no: app.reservation_no, quote_text: quote.formatQuote({ ...app, admin_notes }) })
+    } catch (err) { console.error('[텔레그램 오류]', err.message) }
+
+    res.json({ success: true })
+  } catch (err) {
+    console.error('[applications details]', err)
     res.status(500).json({ error: '서버 오류가 발생했습니다.' })
   }
 })

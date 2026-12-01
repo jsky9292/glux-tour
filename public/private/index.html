@@ -55,7 +55,7 @@ h2 b{color:var(--goldd)}
 @media(max-width:640px){.pain{grid-template-columns:1fr}.flow{flex-direction:column}.flow .s:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%)}}
 .usp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
 .usp .u{border:1px solid var(--line);border-radius:14px;padding:20px 18px}
-.usp .u .ic{font-size:22px}
+.usp .u .ic{color:var(--goldd);line-height:0;margin-bottom:12px}.ic svg{width:28px;height:28px}
 .usp .u b{display:block;font-size:16.5px;margin:8px 0 5px}
 .usp .u span{color:var(--sub);font-size:14px;line-height:1.65}
 @media(max-width:640px){.usp{grid-template-columns:1fr}}
@@ -95,6 +95,7 @@ footer a{color:var(--gold-b)}
 .sticky .k{flex:0 0 42%;background:#fae100;color:#3a1d1d}
 .sticky .g{background:linear-gradient(135deg,#e0bd6e,#b98a3e);color:#231a08}
 </style>
+<link rel="stylesheet" href="/inquiry.css">
 </head>
 <body>
 <div class="topbar"><div class="wrap"><a href="https://gluxtour.com/" class="brand">GL<span>U</span>X</a><a href="https://gluxtour.com/" class="home">← GLUX 홈</a></div></div>
@@ -134,10 +135,10 @@ footer a{color:var(--gold-b)}
   <section>
     <h2>왜 <b>GLUX</b>인가</h2>
     <div class="usp">
-      <div class="u"><div class="ic">🗣️</div><b>한국어·일본어 가이드</b><span>말이 안 통할 걱정 전혀 없이. 현장에서 통역·소통을 모두 맡아 드립니다.</span></div>
-      <div class="u"><div class="ic">📅</div><b>맛집·명소·소도시 예약 대행</b><span>일본어 전화·줄서기 스트레스 0. 가보고 싶은 곳을 미리 다 잡아 둡니다.</span></div>
-      <div class="u"><div class="ic">🚐</div><b>전용차량 픽업·송영</b><span>공항 도착부터 출국까지, 짐 걱정·환승 걱정 없이 편하게.</span></div>
-      <div class="u"><div class="ic">💰</div><b>현지 직영 · 대행 마진 없음</b><span>오사카 현지 20년. 중간 대행사 없이 거품 없는 현지 가격 그대로.</span></div>
+      <div class="u"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div><b>한국어·일본어 가이드</b><span>말이 안 통할 걱정 전혀 없이. 현장에서 통역·소통을 모두 맡아 드립니다.</span></div>
+      <div class="u"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></svg></div><b>맛집·명소·소도시 예약 대행</b><span>일본어 전화·줄서기 스트레스 0. 가보고 싶은 곳을 미리 다 잡아 둡니다.</span></div>
+      <div class="u"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6v5a1 1 0 0 0 1 1h6.102a1 1 0 0 1 .712.298l.898.91a1 1 0 0 1 .288.702V17a1 1 0 0 1-1 1h-3"/><path d="M5 18H3a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h12c1.1 0 2.1.8 2.4 1.8l1.176 4.2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><b>전용차량 픽업·송영</b><span>공항 도착부터 출국까지, 짐 걱정·환승 걱정 없이 편하게.</span></div>
+      <div class="u"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></div><b>현지 직영 · 대행 마진 없음</b><span>오사카 현지 20년. 중간 대행사 없이 거품 없는 현지 가격 그대로.</span></div>
     </div>
   </section>
 
@@ -177,18 +178,7 @@ footer a{color:var(--gold-b)}
     <h2><b>무료 견적</b>부터 받아보세요</h2>
     <p>폼으로 남기시면 24시간 내에 연락드립니다.</p>
     
-    <div class="form">
-      <div id="lfArea">
-        <div style="font-size:14px;font-weight:700;color:var(--mist);text-align:center;margin-bottom:12px">또는 여기에 남겨주세요</div>
-        <label>이름 *</label><input type="text" id="lN" placeholder="홍길동">
-        <label>연락처 *</label><input type="tel" id="lP" placeholder="010-0000-0000">
-        <label>희망 여행 시기 (선택)</label><div class="r2"><input type="date" id="lCI"><input type="date" id="lCO"></div>
-        <label>인원·요청 (선택)</label><textarea id="lM" placeholder="예: 부모님 포함 4명, 오사카+나라 3박4일, 미식 위주로"></textarea>
-        <button class="btn btn-g" id="lBtn" onclick="submitLead()">무료 견적 신청하기</button>
-        <div class="nt">상담·견적 무료 · 접수 후 24시간 내 연락</div>
-      </div>
-      <div class="ok" id="lOk"><div class="ic">✓</div><h3>견적 신청이 접수됐어요!</h3><p>담당자가 확인 후 <b>24시간 내</b>에 연락드릴게요.</p></div>
-    </div>
+    <div data-inquiry data-form="private" data-package="프라이빗 A-to-Z 케어 견적"></div>
   </div>
 </div>
 
@@ -199,21 +189,7 @@ footer a{color:var(--gold-b)}
   <a href="#form" class="g" onclick="if(window.gtag)gtag('event','cta_click',{from:'sticky'})">무료 견적 신청</a>
 </div>
 
-<script>
-async function submitLead(){
-  var n=document.getElementById('lN').value.trim(), p=document.getElementById('lP').value.trim();
-  if(!n||!p){alert('이름과 연락처는 필수예요.');return;}
-  var ci=document.getElementById('lCI').value, co=document.getElementById('lCO').value, memo=document.getElementById('lM').value.trim();
-  var btn=document.getElementById('lBtn'); btn.disabled=true; btn.textContent='접수 중...';
-  try{
-    var res=await fetch('https://gluxtour.com/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name:n,phone:p,departure_date:ci||'미정',return_date:co||'미정',package_type:'프라이빗 A-to-Z 케어 견적',requests:memo||null})});
-    if(res.ok){if(window.gtag)gtag('event','generate_lead',{form:'private'});document.getElementById('lfArea').style.display='none';document.getElementById('lOk').style.display='block';document.getElementById('lOk').scrollIntoView({behavior:'smooth',block:'center'});}
-    else{var jr=await res.json().catch(function(){return{};});alert('오류: '+(jr.error||'다시 시도해주세요.'));btn.disabled=false;btn.textContent='무료 견적 신청하기';}
-  }catch(e){document.getElementById('lfArea').style.display='none';document.getElementById('lOk').style.display='block';}
-}
-(function(){var t=new Date().toISOString().split('T')[0];['lCI','lCO'].forEach(function(id){var el=document.getElementById(id);if(el)el.setAttribute('min',t);});})();
-</script>
+<script src="/inquiry.js" defer></script>
 <script src="/site-config.js" defer></script>
 </body>
 </html>

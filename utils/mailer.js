@@ -41,7 +41,7 @@ async function sendConfirmationEmail({ name, email, phone, package_type, departu
     <p style="margin:6px 0 0;font-size:12px;color:#9ca3af">여행 신청 접수 확인</p>
   </div>
   <div style="${STYLE.body}">
-    <h2 style="color:#0f0f1a;margin:0 0 10px">신청이 정상 접수되었습니다 ✓</h2>
+    <h2 style="color:#0f0f1a;margin:0 0 10px">신청이 정상 접수되었습니다</h2>
     <p style="color:#374151;font-size:14px">안녕하세요, <strong>${name}</strong>님!<br>GLUX Tour에 신청해 주셔서 감사드립니다. 아래 내용을 확인해 주세요.</p>
 
     <table style="${STYLE.table}">
@@ -54,7 +54,7 @@ async function sendConfirmationEmail({ name, email, phone, package_type, departu
     </table>
 
     <div style="${STYLE.notice}">
-      <strong>📞 담당자가 빠른 시일 내 연락드리겠습니다</strong><br>
+      <strong>담당자가 빠른 시일 내 연락드리겠습니다</strong><br>
       <span style="font-size:13px">문의: ${process.env.BUSINESS_KAKAO || 'KakaoTalk GLUX Tour'} | ${process.env.BUSINESS_PHONE || ''}</span>
     </div>
 
@@ -95,7 +95,7 @@ async function sendVoucherEmail(app, voucher, itinerary) {
     <p style="margin:6px 0 0;font-size:12px;color:#9ca3af">TOUR VOUCHER</p>
   </div>
   <div style="${STYLE.body}">
-    <h2 style="color:#0f0f1a;margin:0 0 10px">여행 바우처를 발송드립니다 🎌</h2>
+    <h2 style="color:#0f0f1a;margin:0 0 10px">여행 바우처를 발송드립니다</h2>
     <p style="color:#374151;font-size:14px">안녕하세요, <strong>${app.name}</strong>님! 즐거운 여행 되세요 :)</p>
 
     <table style="${STYLE.table}">
@@ -119,7 +119,7 @@ async function sendVoucherEmail(app, voucher, itinerary) {
     ${noteHtml}
 
     <div style="${STYLE.notice}">
-      <strong>📱 담당 가이드님이 카카오톡으로 연락드릴 예정입니다</strong><br>
+      <strong>담당 가이드님이 카카오톡으로 연락드릴 예정입니다</strong><br>
       <span style="font-size:13px">문의: ${process.env.BUSINESS_KAKAO || 'KakaoTalk GLUX Tour'}</span>
     </div>
 

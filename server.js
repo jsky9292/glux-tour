@@ -69,6 +69,7 @@ function requireAdmin(req, res, next) {
 // applications: 신규 신청 제출(POST /)만 공개, 조회·수정·삭제·일정은 관리자 전용
 app.use('/api/applications', (req, res, next) => {
   if (req.method === 'POST' && (req.path === '/' || req.path === '')) return next() // 폼 제출 공개
+  if (req.method === 'POST' && /^\/\d+\/details\/?$/.test(req.path)) return next() // 2단계 상세(토큰 검증)
   return requireAdmin(req, res, next)
 })
 app.use('/api/applications', require('./routes/applications'))
