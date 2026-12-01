@@ -9,7 +9,7 @@ const path = require('path')
 const { execSync } = require('child_process')
 
 const KEY = process.env.GEMINI_API_KEY
-const MODEL = 'gemini-3-pro-image'
+const MODEL = 'gemini-nano-banana-2.1'
 const ROOT = path.join(__dirname, '..', '..', 'public')
 const TMP = path.join(__dirname, '_imgtmp')
 fs.mkdirSync(TMP, { recursive: true })

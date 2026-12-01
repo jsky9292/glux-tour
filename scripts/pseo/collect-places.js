@@ -29,7 +29,7 @@ async function geminiDescs(items, noun) {
 가게:
 ${list}`
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GKEY}`, {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=${GKEY}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.7 } })
     })
@@ -67,7 +67,7 @@ async function pickFoodIdx(buffers, name, noun) {
   const parts = [{ text: `아래는 일본 음식점 '${name}'(${noun})의 사진 후보 ${buffers.length}장이다. 이 가게의 대표 '음식/요리'가 접시·그릇에 담겨 가장 잘 보이는 사진 한 장의 번호를 1~${buffers.length} 중 숫자만으로 답하라. 간판·외관·내부·메뉴판만 있고 요리가 담긴 사진이 하나도 없으면 1이라고 답하라.` }]
   buffers.forEach(b => parts.push({ inline_data: { mime_type: 'image/jpeg', data: b.toString('base64') } }))
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GKEY}`, {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=${GKEY}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0 } })
     })

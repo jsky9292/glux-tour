@@ -99,15 +99,55 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gluxtour.com/area/</loc>
+    <loc>https://gluxtour.com/fukuoka/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://gluxtour.com/area/fukuoka/</loc>
+    <loc>https://gluxtour.com/fukuoka/first-course/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://gluxtour.com/area/fukuoka/first-course/</loc>
+    <loc>https://gluxtour.com/osaka/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gluxtour.com/tokyo/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gluxtour.com/hokkaido/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gluxtour.com/okinawa/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gluxtour.com/nagoya/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gluxtour.com/osaka/spots/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gluxtour.com/fukuoka/spots/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gluxtour.com/tokyo/spots/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gluxtour.com/hokkaido/spots/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gluxtour.com/okinawa/spots/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gluxtour.com/nagoya/spots/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>

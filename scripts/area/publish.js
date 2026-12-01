@@ -1,10 +1,12 @@
-// 지역 글 하나씩 오픈: content/area-queue/<지역>/<주제>.json → /area/<지역>/<주제>/ + 지역 페이지 + 허브 + 사이트맵
-// 사용: node scripts/area/publish.js [--count=1] [--dry] [--status]
+// 지역 글 오픈: content/area-queue/<지역>/<주제>.json → /<지역>/<주제>/ + 지역 첫 화면 + 사이트맵
+// 사용: node scripts/area/publish.js [--count=1 | --per-area] [--dry] [--status] [--rebuild]
+//   --per-area: 지역마다 한 편씩(여섯 지역이면 하루 6편)  --rebuild: 이미 연 글과 지역 첫 화면을 다시 만든다
 // 준비된 글이 없으면 아무것도 만들지 않는다. 배포는 하지 않는다(파일만 만든다).
 const fs = require('fs')
 const path = require('path')
-const { renderArticle, renderArea, renderHub } = require('./template')
+const { renderArticle, renderArea } = require('./template')
 const AREAS = require('./areas.json')
+const TOPICS = require('./topics.json')
 
 const DEFAULT_ROOT = path.join(__dirname, '..', '..')
 const SITE = 'https://gluxtour.com'
@@ -13,8 +15,10 @@ const MIN_BODY = 800
 const pathsOf = root => ({
   queue: path.join(root, 'content', 'area-queue'),
   manifest: path.join(root, 'content', 'area-published.json'),
-  out: path.join(root, 'public', 'area'),
+  hubs: path.join(root, 'content', 'area-hubs'),
+  out: path.join(root, 'public'),
   sitemap: path.join(root, 'public', 'sitemap.xml'),
+  placeIds: path.join(root, 'data', 'place-ids.json'),
 })
 const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' })
 const readJson = (f, fallback) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : fallback
@@ -23,14 +27,14 @@ const readJson = (f, fallback) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(
 function problemOf(a) {
   const missing = ['title', 'description', 'lead', 'source', 'sections'].filter(k => !a[k] || !a[k].length)
   if (missing.length) return `빠진 항목: ${missing.join(', ')}`
-  const body = a.sections.flatMap(s => [...(s.paragraphs || []), ...(s.bullets || []), s.note || '']).join('')
+  const body = a.sections.flatMap(s => [...(s.paragraphs || []), ...(s.bullets || []), s.note || '', ...(s.stops || []).flatMap(x => x.paragraphs || [])]).join('')
   return body.length < MIN_BODY ? `본문 ${body.length}자 (최소 ${MIN_BODY}자)` : ''
 }
 
 function plan(root) {
   const p = pathsOf(root)
   const manifest = readJson(p.manifest, [])
-  return AREAS.flatMap(area => area.topics.map(topic => {
+  return AREAS.flatMap(area => TOPICS.map(topic => {
     const opened = manifest.some(m => m.area === area.slug && m.topic === topic.slug)
     const file = path.join(p.queue, area.slug, `${topic.slug}.json`)
     if (opened) return { area, topic, state: 'open' }
@@ -53,28 +57,54 @@ function write(file, html) {
   fs.writeFileSync(file, html)
 }
 
-function publish({ root = DEFAULT_ROOT, count = 1, dry = false } = {}) {
+// 지역별로 가장 먼저 준비된 글 한 편씩
+function onePerArea(ready) {
+  return AREAS.map(a => ready.find(x => x.area.slug === a.slug)).filter(Boolean)
+}
+
+function build(p, manifest) {
+  const ids = []
+  const opened = slug => manifest.filter(m => m.area === slug)
+  manifest.forEach(m => {
+    const area = AREAS.find(a => a.slug === m.area)
+    const topic = TOPICS.find(t => t.slug === m.topic)
+    const article = readJson(path.join(p.queue, m.area, `${m.topic}.json`))
+    ids.push(...article.sections.flatMap(s => s.stops || []).map(s => s.id).filter(Boolean))
+    const siblings = opened(m.area).filter(x => x.topic !== m.topic)
+    write(path.join(p.out, m.area, m.topic, 'index.html'),
+      renderArticle(area, topic, { ...article, date: m.date, modified: m.modified }, siblings, TOPICS))
+  })
+  AREAS.filter(a => opened(a.slug).length).forEach(a =>
+    write(path.join(p.out, a.slug, 'index.html'), renderArea(a, opened(a.slug), readJson(path.join(p.hubs, `${a.slug}.json`)), TOPICS)))
+  write(p.placeIds, JSON.stringify([...new Set(ids)].sort(), null, 1)) // 후기 조회를 허용할 장소
+}
+
+function publish({ root = DEFAULT_ROOT, count = 1, perArea = false, dry = false } = {}) {
   const p = pathsOf(root)
-  const picks = plan(root).filter(x => x.state === 'ready').sort((a, b) => a.at - b.at).slice(0, count)
+  const ready = plan(root).filter(x => x.state === 'ready').sort((a, b) => a.at - b.at)
+  const picks = perArea ? onePerArea(ready) : ready.slice(0, count)
   if (dry || !picks.length) return picks
 
   const date = today()
-  picks.forEach(({ area, topic, article }) =>
-    write(path.join(p.out, area.slug, topic.slug, 'index.html'), renderArticle(area, topic, { ...article, date })))
   const manifest = [
     ...picks.map(({ area, topic, article }) => ({ area: area.slug, topic: topic.slug, title: article.title, date })),
     ...readJson(p.manifest, []),
   ]
-  const openAreas = AREAS.map(a => ({ ...a, opened: manifest.filter(m => m.area === a.slug) })).filter(a => a.opened.length)
-  openAreas.forEach(a => write(path.join(p.out, a.slug, 'index.html'), renderArea(a, a.opened)))
-  write(path.join(p.out, 'index.html'), renderHub(openAreas.map(a => ({ ...a, count: a.opened.length }))))
+  build(p, manifest)
   addToSitemap(p.sitemap, [
-    `${SITE}/area/`,
-    ...openAreas.map(a => `${SITE}/area/${a.slug}/`),
-    ...picks.map(x => `${SITE}/area/${x.area.slug}/${x.topic.slug}/`),
+    ...new Set(picks.map(x => `${SITE}/${x.area.slug}/`)),
+    ...picks.map(x => `${SITE}/${x.area.slug}/${x.topic.slug}/`),
   ], date)
   fs.writeFileSync(p.manifest, JSON.stringify(manifest, null, 2))
   return picks
+}
+
+function rebuild(root = DEFAULT_ROOT) {
+  const p = pathsOf(root)
+  const manifest = readJson(p.manifest, []).map(m => ({ ...m, title: readJson(path.join(p.queue, m.area, `${m.topic}.json`)).title }))
+  build(p, manifest)
+  fs.writeFileSync(p.manifest, JSON.stringify(manifest, null, 2))
+  return manifest
 }
 
 function main() {
@@ -84,10 +114,11 @@ function main() {
     return plan(DEFAULT_ROOT).forEach(x => console.log(`${x.area.name} ${x.topic.label}: ${label[x.state]}${x.problem ? ` (${x.problem})` : ''}`))
   }
   const count = Number((process.argv.find(a => a.startsWith('--count=')) || '').split('=')[1]) || 1
-  const picks = publish({ count, dry: has('--dry') })
+  if (has('--rebuild')) return console.log(`다시 만듦: ${rebuild().length}편`)
+  const picks = publish({ count, perArea: has('--per-area'), dry: has('--dry') })
   if (!picks.length) return console.log('오픈할 글이 없습니다.')
-  picks.forEach(x => console.log(`${has('--dry') ? '[미리보기] ' : '오픈: '}/area/${x.area.slug}/${x.topic.slug}/ ${x.article.title}`))
+  picks.forEach(x => console.log(`${has('--dry') ? '[미리보기] ' : '오픈: '}/${x.area.slug}/${x.topic.slug}/ ${x.article.title}`))
 }
 
 if (require.main === module) main()
-module.exports = { publish, plan, problemOf }
+module.exports = { publish, rebuild, plan, problemOf }

@@ -104,7 +104,7 @@ a{text-decoration:none;color:inherit}button{font-family:var(--sans)}
 .hero h1{font-family:var(--serif);font-size:clamp(28px,5vw,56px);color:var(--white);line-height:1.25;font-weight:300;margin-bottom:16px;opacity:0;animation:fi 1s var(--eout) .3s forwards}
 .hero h1 strong{font-weight:700;color:var(--gold-b)}
 .h-cities{display:flex;justify-content:center;gap:clamp(8px,2vw,16px);flex-wrap:wrap;margin-bottom:24px;opacity:0;animation:fi 1s var(--eout) .45s forwards}
-.h-city{padding:5px 14px;border:1px solid rgba(255,255,255,.08);font-size:12px;color:rgba(255,255,255,.45);letter-spacing:1px}
+.h-city{padding:5px 14px;border:1px solid rgba(255,255,255,.3);font-size:13px;color:rgba(255,255,255,.9);letter-spacing:1px}
 .h-desc{font-size:clamp(13px,1.4vw,15px);color:rgba(255,255,255,.58);line-height:2;font-weight:300;margin:0 auto 36px;max-width:540px;opacity:0;animation:fi 1s var(--eout) .55s forwards;word-break:keep-all}
 .h-desc strong{color:rgba(255,255,255,.7);font-weight:500}
 .h-dual{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;margin:0 auto 32px;opacity:0;animation:fi 1s var(--eout) .7s forwards}
@@ -134,15 +134,15 @@ section{padding:clamp(60px,10vw,110px) clamp(16px,4vw,48px)}
 
 /* DESTINATIONS — real photos with CSS fallback */
 .dest-s{background:var(--white)}
-.dest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .dest-card{position:relative;height:clamp(240px,28vw,340px);overflow:hidden;cursor:pointer;background-size:cover;background-position:center;background-color:#1a1520}
 .dest-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,12,.88) 0%,rgba(8,9,12,.3) 40%,rgba(8,9,12,.08) 100%);transition:all .4s;pointer-events:none}
 .dest-cover{position:absolute;inset:0;z-index:1}
 .dest-card:hover::after{background:linear-gradient(to top,rgba(8,9,12,.75) 0%,rgba(8,9,12,.15) 40%,rgba(8,9,12,0) 100%)}
-.dest-inner{position:absolute;bottom:0;left:0;right:0;padding:clamp(16px,2.5vw,28px);z-index:2;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end}
+.dest-inner{position:absolute;bottom:0;left:0;right:0;padding:clamp(14px,2.5vw,24px);z-index:2;display:flex;flex-direction:column;justify-content:flex-end}
 .dest-en{font-family:var(--serif);font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;font-weight:500}
 .dest-card h4{font-family:var(--serif);font-size:clamp(22px,3vw,32px);color:var(--white);font-weight:500;margin-bottom:6px}
-.dest-card p{font-size:clamp(11px,1.2vw,12.5px);color:rgba(255,255,255,.5);font-weight:300;line-height:1.7}
+.dest-card p{font-size:14px;color:rgba(255,255,255,.88);line-height:1.6;word-break:keep-all}
 .dest-spots{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px;min-height:44px;align-content:flex-start}
 .dest-spot{position:relative;z-index:2}
 .dest-spot{font-size:10px;padding:4px 9px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.62);cursor:pointer;transition:all .2s;border-radius:3px}
@@ -357,7 +357,7 @@ textarea.fi{resize:vertical;min-height:72px}
 @media(max-width:768px){
 .nl{display:none}.ham{display:block}
 .h-dual{grid-template-columns:1fr;max-width:340px}
-.dest-grid,.path-grid,.diff-grid,.golf-gallery,.gc-grid,.pkg-pn.on,.rev-g,.rr-grid{grid-template-columns:1fr}
+.path-grid,.diff-grid,.golf-gallery,.gc-grid,.pkg-pn.on,.rev-g,.rr-grid{grid-template-columns:1fr}
 .pkg-pn.on{max-width:400px}
 .pkg-tabs{width:100%}.pkg-tab{flex:1;text-align:center;padding:10px 14px;font-size:12px}
 .fsteps{grid-template-columns:1fr;padding-left:28px;gap:0}
@@ -369,7 +369,7 @@ textarea.fi{resize:vertical;min-height:72px}
 @media(max-width:480px){
 .hero h1{font-size:26px}
 .h-btn{width:100%;text-align:center}
-.dest-grid{grid-template-columns:1fr}
+.dest-grid{grid-template-columns:1fr 1fr}
 .cta-trust{flex-direction:column;align-items:center;gap:8px}
 }
 @media(max-width:768px){
@@ -383,18 +383,18 @@ body{padding-bottom:var(--bar)}
 
 <nav class="nav" id="nav">
   <div class="logo"><span>G</span>LUX</div>
-  <div class="nl"><a href="#dest">도시</a><a href="/guide/">여행가이드</a><a href="/golf/">골프장</a><a href="#pkg">패키지</a><a href="#rev">후기</a><a href="#contact" class="nc">상담 신청</a></div>
+  <div class="nl"><a href="#dest">지역</a><a href="/guide/">여행가이드</a><a href="/golf/">골프장</a><a href="#pkg">패키지</a><a href="#rev">후기</a><a href="#contact" class="nc">상담 신청</a></div>
   <button class="ham" id="ham" aria-label="메뉴"><i></i><i></i><i></i></button>
 </nav>
-<div class="mm" id="mm"><a href="#dest" onclick="closeMM()">도시</a><a href="/guide/">여행가이드</a><a href="/golf/">골프장</a><a href="#travel" onclick="closeMM()">여행</a><a href="#pkg" onclick="closeMM()">패키지</a><a href="#rev" onclick="closeMM()">후기</a><a href="#faq" onclick="closeMM()">FAQ</a><a href="#contact" onclick="closeMM()" style="color:var(--gold)">상담 신청</a></div>
+<div class="mm" id="mm"><a href="#dest" onclick="closeMM()">지역</a><a href="/guide/">여행가이드</a><a href="/golf/">골프장</a><a href="#travel" onclick="closeMM()">여행</a><a href="#pkg" onclick="closeMM()">패키지</a><a href="#rev" onclick="closeMM()">후기</a><a href="#faq" onclick="closeMM()">FAQ</a><a href="#contact" onclick="closeMM()" style="color:var(--gold)">상담 신청</a></div>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg"></div><div class="hero-fade"></div>
   <div class="hero-in">
     <div class="h-ov"><div class="h-ov-l"></div><span class="h-ov-t">GLUX — Since 2005</span><div class="h-ov-l"></div></div>
-    <h1>오사카 · 교토 · 나라 · 고베<br><strong>프라이빗 럭셔리 여행</strong></h1>
-    <div class="h-cities"><span class="h-city">오사카</span><span class="h-city">교토</span><span class="h-city">나라</span><span class="h-city">고베</span><span class="h-city">와카야마</span></div>
+    <h1>오사카부터 오키나와까지<br><strong>한 팀만을 위한 일본 여행</strong></h1>
+    <div class="h-cities"><a class="h-city" href="/osaka/">오사카·간사이</a><a class="h-city" href="/fukuoka/">후쿠오카</a><a class="h-city" href="/tokyo/">도쿄</a><a class="h-city" href="/hokkaido/">북해도·삿포로</a><a class="h-city" href="/okinawa/">오키나와</a><a class="h-city" href="/nagoya/">나고야</a></div>
     <p class="h-desc">대행사 없이 <strong>간사이 현지 20년 직영 여행사</strong>가<br>공항 입국부터 출국까지 모든 일정을 맞춤 설계합니다.</p>
     <div class="h-dual">
       <a href="#travel" class="h-cta">
@@ -416,12 +416,14 @@ body{padding-bottom:var(--bar)}
 <!-- DESTINATIONS — Unsplash URLs (loads in user's browser) -->
 <section class="dest-s" id="dest">
   <div class="inner">
-    <div class="sh rv"><div class="sov"><div class="sov-l"></div><span class="sov-t">Destinations</span></div><h2 class="st">간사이의 매력적인 도시들</h2><p class="ss">각 도시만의 특별한 경험을 GLUX가 코디합니다.</p></div>
+    <div class="sh rv"><h2 class="st">어느 쪽으로 가세요?</h2><p class="ss">지역을 누르면 구역별 명소와 일정 이야기를 볼 수 있습니다.</p></div>
     <div class="dest-grid rv">
-      <div class="dest-card" style="background-image:url('/img/city-osaka-glico.jpg');background-position:35% center"><a class="dest-cover" href="/tour/osaka-family/" aria-label="오사카 여행"></a><div class="dest-inner"><div class="dest-en">Osaka</div><a href="/tour/osaka-family/"><h4>오사카</h4></a><p>일본 제2의 도시, 먹거리와 활기의 천국</p><div class="dest-spots"><a class="dest-spot" href="/guide/dotonbori/">도톤보리</a><a class="dest-spot" href="/guide/kuromon-market/">쿠로몬시장</a><a class="dest-spot" href="/guide/universal-studios-japan/">유니버설</a><a class="dest-spot" href="/guide/shinsekai/">신세카이</a></div></div></div>
-      <div class="dest-card" style="background-image:url('/img/city-kyoto.jpg')"><a class="dest-cover" href="/tour/kyoto-ryokan/" aria-label="교토 여행"></a><div class="dest-inner"><div class="dest-en">Kyoto</div><a href="/tour/kyoto-ryokan/"><h4>교토</h4></a><p>천년 고도의 전통미, 료칸과 기모노의 도시</p><div class="dest-spots"><a class="dest-spot" href="/guide/fushimi-inari/">후시미이나리</a><a class="dest-spot" href="/guide/arashiyama/">아라시야마</a><a class="dest-spot" href="/guide/gion/">기온거리</a><a class="dest-spot" href="/guide/kinkakuji/">금각사</a></div></div></div>
-      <div class="dest-card" style="background-image:url('/img/city-nara.jpg')"><a class="dest-cover" href="/tour/nara-family/" aria-label="나라 여행"></a><div class="dest-inner"><div class="dest-en">Nara</div><a href="/tour/nara-family/"><h4>나라</h4></a><p>사슴과 함께하는 평화로운 가족 여행지</p><div class="dest-spots"><a class="dest-spot" href="/guide/nara-park/">사슴공원</a><a class="dest-spot" href="/guide/todaiji/">도다이지</a><a class="dest-spot" href="/guide/naramachi/">나라마치</a><a class="dest-spot" href="/guide/isuien/">이스이엔</a></div></div></div>
-      <div class="dest-card" style="background-image:url('/img/city-kobe.jpg')"><a class="dest-cover" href="/tour/kobe-food/" aria-label="고베 여행"></a><div class="dest-inner"><div class="dest-en">Kobe</div><a href="/tour/kobe-food/"><h4>고베</h4></a><p>고베규와 항구 야경, 아리마온천의 도시</p><div class="dest-spots"><a class="dest-spot" href="/guide/kobe-beef-guide/">고베규</a><a class="dest-spot" href="/guide/harborland/">하버랜드</a><a class="dest-spot" href="/guide/arima-onsen-guide/">아리마온천</a><a class="dest-spot" href="/guide/rokko/">롯코산</a></div></div></div>
+      <div class="dest-card" style="background-image:url('/img/city-osaka-glico.jpg');background-position:35% center"><a class="dest-cover" href="/osaka/" aria-label="오사카·간사이 여행"></a><div class="dest-inner"><a href="/osaka/"><h4>오사카·간사이</h4></a><p>네 도시를 한 숙소에서</p></div></div>
+      <div class="dest-card" style="background-image:url('/img/area/fukuoka-itoshima.jpg');background-position:center"><a class="dest-cover" href="/fukuoka/" aria-label="후쿠오카 여행"></a><div class="dest-inner"><a href="/fukuoka/"><h4>후쿠오카</h4></a><p>골목, 다자이후, 이토시마 바다</p></div></div>
+      <div class="dest-card" style="background-image:url('/img/area/tokyo-sensoji.jpg');background-position:center"><a class="dest-cover" href="/tokyo/" aria-label="도쿄 여행"></a><div class="dest-inner"><a href="/tokyo/"><h4>도쿄</h4></a><p>요일부터 맞추는 여행</p></div></div>
+      <div class="dest-card" style="background-image:url('/img/area/hokkaido-otaru.jpg');background-position:center"><a class="dest-cover" href="/hokkaido/" aria-label="북해도·삿포로 여행"></a><div class="dest-inner"><a href="/hokkaido/"><h4>북해도·삿포로</h4></a><p>눈과 온천, 불 켜진 운하</p></div></div>
+      <div class="dest-card" style="background-image:url('/img/area/okinawa-manzamo.jpg');background-position:center"><a class="dest-cover" href="/okinawa/" aria-label="오키나와 여행"></a><div class="dest-inner"><a href="/okinawa/"><h4>오키나와</h4></a><p>다시 문 연 슈리성과 북쪽 바다</p></div></div>
+      <div class="dest-card" style="background-image:url('/img/area/nagoya-castle.jpg');background-position:center"><a class="dest-cover" href="/nagoya/" aria-label="나고야 여행"></a><div class="dest-inner"><a href="/nagoya/"><h4>나고야</h4></a><p>금빛 궁전과 국보 이누야마성</p></div></div>
     </div>
   </div>
 </section>
@@ -665,7 +667,7 @@ body{padding-bottom:var(--bar)}
   <div class="fg">
     <div class="fb"><div class="fb-name"><span>G</span>LUX</div><p>간사이 현지 20년 직영 여행사<br>오사카·교토·나라·고베<br>프라이빗 가족여행 · 골프여행 전문</p></div>
     <div class="fc"><h4>여행</h4><a href="#travel">가족 여행</a><a href="#travel">연인 여행</a><a href="#golf">프리미엄 골프</a><a href="#pkg">패키지</a></div>
-    <div class="fc"><h4>정보</h4><a href="#diff">차별점</a><a href="#golf">골프장</a><a href="#curated">료칸·맛집</a><a href="#faq">FAQ</a><a href="/area/">지역별 여행</a></div>
+    <div class="fc"><h4>정보</h4><a href="#diff">차별점</a><a href="#golf">골프장</a><a href="#curated">료칸·맛집</a><a href="#faq">FAQ</a><a href="#dest">지역별 여행</a></div>
     <div class="fc"><h4>회사</h4><a href="/about/">회사소개</a><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a></div>
   </div>
   <div style="max-width:1100px;margin:36px auto 0;padding-top:28px;border-top:1px solid rgba(184,149,106,.1);display:flex;flex-wrap:wrap;gap:10px 32px;align-items:flex-start">

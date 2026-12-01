@@ -55,6 +55,12 @@ app.use('/admin', (req, res, next) => {
   return res.redirect('/admin/login')
 })
 
+// 2026-12-01에 잠시 쓰던 /area/ 주소를 새 지역 주소로 넘긴다
+app.get(/^\/area(\/.*)?$/, (req, res) => {
+  const to = /^\/area\/(fukuoka(?:\/first-course)?)\/?$/.exec(req.path)
+  res.redirect(301, to ? `/${to[1]}/` : '/#dest')
+})
+
 // ── 정적 파일 ────────────────────────────────────────────────
 app.use(express.static(path.join(__dirname, 'public')))
 
@@ -73,6 +79,7 @@ app.use('/api/applications', (req, res, next) => {
   return requireAdmin(req, res, next)
 })
 app.use('/api/applications', require('./routes/applications'))
+app.use('/api/place-reviews', require('./routes/placeReviews'))
 // vouchers·quotes: 전면 관리자 전용
 app.use('/api/vouchers', requireAdmin, require('./routes/vouchers'))
 app.use('/api/quotes', requireAdmin, require('./routes/quotes'))

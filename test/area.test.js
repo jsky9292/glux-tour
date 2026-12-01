@@ -27,20 +27,21 @@ const read = (root, f) => fs.readFileSync(path.join(root, 'public', f), 'utf8')
 test('준비된 글이 없으면 지역 페이지를 만들지 않는다', () => {
   const root = site()
   assert.equal(publish({ root }).length, 0)
-  assert.ok(!fs.existsSync(path.join(root, 'public', 'area')))
+  assert.ok(!fs.existsSync(path.join(root, 'public', 'fukuoka')))
 })
 
-test('한 번에 한 편만 열리고 열린 지역만 허브·사이트맵에 나온다', () => {
+test('한 번에 한 편만 열리고 열린 지역만 사이트맵에 나온다', () => {
   const root = site()
   queue(root, 'fukuoka', 'food', article)
   queue(root, 'tokyo', 'golf', article)
   const [first] = publish({ root })
   const other = first.area.slug === 'fukuoka' ? 'tokyo' : 'fukuoka'
-  assert.ok(read(root, 'area/index.html').includes(`/area/${first.area.slug}/`))
-  assert.ok(!read(root, 'area/index.html').includes(`/area/${other}/`))
+  assert.ok(read(root, `${first.area.slug}/index.html`).includes(`/${first.area.slug}/${first.topic.slug}/`))
+  assert.ok(!fs.existsSync(path.join(root, 'public', other)))
   assert.ok(!read(root, 'sitemap.xml').includes(other))
-  const html = read(root, `area/${first.area.slug}/${first.topic.slug}/index.html`)
+  const html = read(root, `${first.area.slug}/${first.topic.slug}/index.html`)
   assert.ok(html.includes('&lt;테스트&gt;') && html.includes(`data-cities="${first.area.formCity}"`))
+  assert.ok(html.includes('BreadcrumbList') && html.includes(`<link rel="canonical" href="https://gluxtour.com/${first.area.slug}/${first.topic.slug}/">`))
   publish({ root })
   assert.ok(read(root, 'sitemap.xml').includes(other))
   assert.equal(publish({ root }).length, 0)
@@ -58,5 +59,19 @@ test('미리보기는 파일을 만들지 않는다', () => {
   const root = site()
   queue(root, 'hokkaido', 'golf', article)
   assert.equal(publish({ root, dry: true }).length, 1)
-  assert.ok(!fs.existsSync(path.join(root, 'public', 'area')))
+  assert.ok(!fs.existsSync(path.join(root, 'public', 'hokkaido')))
+})
+
+test('지역마다 한 편씩 열고 같은 지역 글끼리 서로 연결한다', () => {
+  const root = site()
+  queue(root, 'fukuoka', 'food', article)
+  queue(root, 'fukuoka', 'spots', { ...article, title: '둘째 글' })
+  queue(root, 'nagoya', 'spots', article)
+  const day1 = publish({ root, perArea: true })
+  assert.deepEqual(day1.map(x => x.area.slug), ['fukuoka', 'nagoya'])
+  const day2 = publish({ root, perArea: true })
+  assert.deepEqual(day2.map(x => x.area.slug), ['fukuoka'])
+  const [a, b] = [day1[0].topic.slug, day2[0].topic.slug]
+  assert.ok(read(root, `fukuoka/${a}/index.html`).includes(`/fukuoka/${b}/`))
+  assert.ok(read(root, `fukuoka/${b}/index.html`).includes(`/fukuoka/${a}/`))
 })

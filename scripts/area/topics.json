@@ -1,0 +1,17 @@
+[
+  { "slug": "spots", "label": "명소" },
+  { "slug": "first-course", "label": "처음 가는 일정" },
+  { "slug": "food", "label": "맛집" },
+  { "slug": "day-trip", "label": "근교 하루" },
+  { "slug": "parents", "label": "부모님과" },
+  { "slug": "family", "label": "아이와" },
+  { "slug": "onsen", "label": "온천·료칸" },
+  { "slug": "stay", "label": "숙소 위치" },
+  { "slug": "transport", "label": "교통" },
+  { "slug": "shopping", "label": "쇼핑" },
+  { "slug": "night", "label": "밤에 갈 곳" },
+  { "slug": "rainy-day", "label": "비 오는 날" },
+  { "slug": "golf", "label": "골프" },
+  { "slug": "winter", "label": "겨울" },
+  { "slug": "spring", "label": "봄" }
+]

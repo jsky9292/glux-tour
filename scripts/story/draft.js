@@ -14,7 +14,7 @@ const INBOX = path.join(ROOT, 'content', 'story-inbox')
 const DONE = path.join(INBOX, 'done')
 const QUEUE = path.join(ROOT, 'content', 'story-queue')
 const MANIFEST = path.join(ROOT, 'content', 'story-published.json')
-const MODEL = 'gemini-2.5-flash'
+const MODEL = 'gemini-4-hydrogen'
 const MIN_CHARS = 120
 
 const DRY = process.argv.includes('--dry')

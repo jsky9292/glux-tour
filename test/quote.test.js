@@ -67,7 +67,7 @@ test('견적요청서에 항목은 있고 이름·연락처는 없다', async ()
   const rows = await (await fetch(url, { headers: { cookie: 'glux_admin=test-admin' } })).json()
   const t = rows.find(a => a.id === r.id).quote_text
   const expected = [
-    '2027-03-01 ~ 2027-03-04 (3박 4일)', '성인(2) 아동(1) 유아(0)', '항공 : 포함 - 인천 출발',
+    '2027-03-01 ~ 2027-03-04 (3박 4일)', '성인(2) 아동(1) 유아(0)', '항공 : 포함 - 발권 여부 확인 필요 / 인천 출발',
     '호텔 : 불포함', '차량 : 포함 - 대형 밴', '동행 : 가족 / 부모님 효도', '희망여행 : 골프 / 온천·료칸 / 맛집투어', '온천 : 료칸 숙박', '조용한 곳',
   ]
   expected.forEach(s => assert.ok(t.includes(s), `${s} 없음\n${t}`))
@@ -125,4 +125,22 @@ test('비즈니스 가이드와 차량 대수가 견적요청서에 적힌다', 
   assert.match(out, /차량 : 포함 - 10대 이상/)
   const plain = await create(lead)
   assert.doesNotMatch(formatQuote(await row(plain.id)), /비즈니스 가이드/)
+})
+
+test('항공은 발권 의뢰·직접 예약·예약 완료가 구분되어 적힌다', async () => {
+  const items = ['전부 알아서 (A to Z)']
+  const textOf = async (flightBy, detail) => {
+    const r = await create({ ...lead, quote: { ...base, items, flightBy } })
+    if (detail) await post(`/${r.id}/details`, { token: r.token, detail })
+    return quoteOf(r.id)
+  }
+  assert.match(await textOf('발권까지 맡길게요'), /항공 : 포함 - 발권 의뢰/)
+  const self = await textOf('제가 직접 예약할게요')
+  assert.match(self, /항공 : 불포함 \(고객이 직접 발권\)/)
+  assert.doesNotMatch(self, /전체 의뢰/)
+  assert.match(await textOf('이미 예약했어요'), /항공 : 불포함 \(고객 예약\)/)
+  const t = await textOf('', { hotel: '이미 예약했어요', carType: '대형버스 (25명 이상)' })
+  assert.match(t, /발권 여부 확인 필요/)
+  assert.match(t, /호텔 : 불포함 \(고객 예약\)/)
+  assert.match(t, /차량 : 포함 - 대형버스 \(25명 이상\)/)
 })

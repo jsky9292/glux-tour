@@ -15,14 +15,15 @@
 
   var COMPANIONS = ['가족', '부모님 효도', '부부·연인', '친구·모임', '회사·단체', '혼자'];
   var WISHES = ['맛집투어', '온천·료칸', '골프', '관광·명소', '쇼핑·USJ', '자유시간', '비즈니스 가이드'];
-  var CITIES = ['오사카', '교토', '고베', '도쿄', '후쿠오카', '북해도', '그 외', ANY];
+  var CITIES = ['오사카·간사이', '후쿠오카', '도쿄', '북해도', '오키나와', '나고야', '그 외', ANY];
+  var FLIGHTS = ['발권까지 맡길게요', '제가 직접 예약할게요', '이미 예약했어요'];
 
   // 2단계 질문. when(ctx)가 참인 것만 보인다. multi=복수 선택, input=직접 입력
   var DETAILS = [
     { key: 'airport', title: '어디서 출발하세요?', opts: ['인천', '김포', '김해', '대구', '청주', '그 외'] },
-    { key: 'booked', title: '이미 예약하신 것', hint: '있을 때만', multi: true, opts: ['항공권', '숙소'] },
     { key: 'flight', title: '항공편', input: '희망 항공사 또는 예약한 편 (예: KE723 09:35)' },
-    { key: 'hotel', title: '숙소', opts: [ANY, '특급 호텔(5성)', '준특급 호텔(4성)', '고급 료칸', '호텔 + 료칸'] },
+    { key: 'hotel', title: '숙소', opts: [ANY, '특급 호텔(5성)', '준특급 호텔(4성)', '고급 료칸', '호텔 + 료칸', '이미 예약했어요'] },
+    { key: 'carType', title: '차량 종류', opts: [ANY, '승용차 (1~3명)', '미니밴 (4~6명)', '승합차 (7~9명)', '중형버스 (10명 이상)', '대형버스 (25명 이상)'] },
     { key: 'business', title: '비즈니스 가이드', when: wish('비즈니스 가이드'), multi: true, opts: ['회의·상담 통역', '전시회·박람회', '시찰·거래처 방문', '식사·접대 예약'] },
     { key: 'vehicle', title: '차량은 몇 대 필요하세요?', when: manyCars, opts: [ANY, '1대', '2~3대', '4~9대', '10대 이상'] },
     { key: 'golfRounds', title: '라운드 횟수', when: wish('골프'), opts: [ANY, '1회', '2회', '3회 이상'] },
@@ -222,6 +223,7 @@
     var who = chips({ opts: COMPANIONS, look: 'gx-grid', multi: true, value: split(opt.companions) });
     var what = chips({ opts: WISHES, look: 'gx-grid', multi: true, value: split(opt.wishes) });
     var where = chips({ opts: split(opt.cities).filter(function (c) { return CITIES.indexOf(c) < 0; }).concat(CITIES), look: 'gx-grid', multi: true, solo: [ANY], value: split(opt.cities) });
+    var flight = chips({ opts: FLIGHTS });
     var date = dateQuestion();
     var people = peopleQuestion();
     var name = field('이름 *', { type: 'text', autocomplete: 'name', maxlength: 40 });
@@ -243,7 +245,7 @@
       err.textContent = bad ? bad[1] : '';
       if (bad) { bad[0].focus(); return; }
       var d = date.get();
-      var base = Object.assign({ companions: who.get(), wishes: what.get(), cities: where.get(), items: [ALL_IN], period: d.period, memo: memo.value.trim() }, people.get());
+      var base = Object.assign({ companions: who.get(), wishes: what.get(), cities: where.get(), items: [ALL_IN], flightBy: flight.get()[0] || '', period: d.period, memo: memo.value.trim() }, people.get());
       go.disabled = true;
       go.textContent = '접수 중...';
       send('', {
@@ -268,6 +270,7 @@
         fold('어디로 가세요?', '여러 개 가능', [where.node], listed(where)),
         date.node,
         people.node,
+        fold('항공권', '', [flight.node], listed(flight)),
         fold('바라는 점', '', [memo], function () { return memo.value.trim(); })
       ]),
       el('div', { 'class': 'gx-q gx-row gx-who' }, [name.node, phone.node]),

@@ -1,35 +1,13 @@
 [
-  {
-    "slug": "fukuoka", "name": "후쿠오카", "formCity": "후쿠오카",
-    "topics": [
-      { "slug": "first-course", "label": "처음 가는 일정" },
-      { "slug": "food", "label": "맛집" },
-      { "slug": "onsen", "label": "온천·료칸" },
-      { "slug": "golf", "label": "골프" },
-      { "slug": "family", "label": "아이와 가족여행" },
-      { "slug": "parents", "label": "부모님 효도여행" }
-    ]
-  },
-  {
-    "slug": "tokyo", "name": "도쿄", "formCity": "도쿄",
-    "topics": [
-      { "slug": "first-course", "label": "처음 가는 일정" },
-      { "slug": "food", "label": "맛집" },
-      { "slug": "onsen", "label": "근교 온천" },
-      { "slug": "golf", "label": "골프" },
-      { "slug": "family", "label": "아이와 가족여행" },
-      { "slug": "parents", "label": "부모님 효도여행" }
-    ]
-  },
-  {
-    "slug": "hokkaido", "name": "북해도", "formCity": "북해도",
-    "topics": [
-      { "slug": "first-course", "label": "처음 가는 일정" },
-      { "slug": "food", "label": "맛집" },
-      { "slug": "onsen", "label": "온천·료칸" },
-      { "slug": "golf", "label": "골프" },
-      { "slug": "family", "label": "아이와 가족여행" },
-      { "slug": "parents", "label": "부모님 효도여행" }
-    ]
-  }
+  { "slug": "osaka", "name": "오사카·간사이", "formCity": "오사카·간사이",
+    "guides": [
+      ["오사카 3박 4일 코스", "/guide/osaka-3d4n-course/"], ["교토 1박 2일 코스", "/guide/kyoto-1n2d-course/"], ["고베 당일치기", "/guide/kobe-day-trip-course/"], ["나라 당일치기", "/guide/nara-day-trip-course/"],
+      ["간사이공항에서 시내 가기", "/guide/kansai-airport-access/"], ["난바역 주변", "/guide/namba-area/"], ["우메다역 주변", "/guide/umeda-area/"], ["유니버설 스튜디오", "/guide/usj-guide/"],
+      ["아이와 오사카", "/guide/osaka-with-kids/"], ["부모님과 오사카", "/guide/osaka-parents/"], ["아리마온천", "/guide/arima-onsen-guide/"], ["간사이 골프장 280곳", "/golf/"]
+    ] },
+  { "slug": "fukuoka", "name": "후쿠오카", "formCity": "후쿠오카" },
+  { "slug": "tokyo", "name": "도쿄", "formCity": "도쿄" },
+  { "slug": "hokkaido", "name": "북해도·삿포로", "formCity": "북해도" },
+  { "slug": "okinawa", "name": "오키나와", "formCity": "오키나와" },
+  { "slug": "nagoya", "name": "나고야", "formCity": "나고야" }
 ]

@@ -1,6 +1,6 @@
 require('dotenv').config()
 const fs = require('fs'), path = require('path'), { execSync } = require('child_process')
-const KEY = process.env.GEMINI_API_KEY, MODEL = 'gemini-3-pro-image'
+const KEY = process.env.GEMINI_API_KEY, MODEL = 'gemini-nano-banana-2.1'
 const ROOT = path.join(__dirname, '..', '..', 'public', 'tour', 'img', 'hok')
 fs.mkdirSync(ROOT, { recursive: true })
 const TMP = path.join(__dirname, '_golftmp'); fs.mkdirSync(TMP, { recursive: true })

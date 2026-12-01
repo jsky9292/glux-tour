@@ -11,7 +11,7 @@ const fs = require('fs')
 const path = require('path')
 
 const KEY = process.env.GEMINI_API_KEY
-const MODEL = 'gemini-2.5-flash'
+const MODEL = 'gemini-4-hydrogen'
 const OUT = path.join(__dirname, 'guides')
 fs.mkdirSync(OUT, { recursive: true })
 
