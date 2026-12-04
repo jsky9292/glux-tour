@@ -16,6 +16,8 @@
   var COMPANIONS = ['가족', '부모님 효도', '부부·연인', '친구·모임', '회사·단체', '혼자'];
   var WISHES = ['맛집투어', '온천·료칸', '골프', '관광·명소', '쇼핑·USJ', '자유시간', '비즈니스 가이드'];
   var CITIES = ['오사카·간사이', '후쿠오카', '도쿄', '북해도', '오키나와', '나고야', '그 외', ANY];
+  // 도시 페이지(교토·고베 등)는 큰 지역 버튼을 미리 고르고, 도시 이름은 접수 내용에만 덧붙인다
+  var REGION_OF = { '오사카': '오사카·간사이', '교토': '오사카·간사이', '고베': '오사카·간사이', '나라': '오사카·간사이', '아리마': '오사카·간사이', '시라하마': '오사카·간사이', '삿포로': '북해도' };
   var FLIGHTS = ['발권까지 맡길게요', '제가 직접 예약할게요', '이미 예약했어요'];
 
   // 2단계 질문. when(ctx)가 참인 것만 보인다. multi=복수 선택, input=직접 입력
@@ -222,7 +224,17 @@
   function firstStep(root, opt, done) {
     var who = chips({ opts: COMPANIONS, look: 'gx-grid', multi: true, value: split(opt.companions) });
     var what = chips({ opts: WISHES, look: 'gx-grid', multi: true, value: split(opt.wishes) });
-    var where = chips({ opts: split(opt.cities).filter(function (c) { return CITIES.indexOf(c) < 0; }).concat(CITIES), look: 'gx-grid', multi: true, solo: [ANY], value: split(opt.cities) });
+    var preset = split(opt.cities);
+    var towns = preset.filter(function (c) { return REGION_OF[c] && CITIES.indexOf(c) < 0; });
+    var regions = preset.map(function (c) { return CITIES.indexOf(c) > -1 ? c : REGION_OF[c] || '그 외'; })
+      .filter(function (c, i, a) { return a.indexOf(c) === i; });
+    var where = chips({ opts: CITIES, look: 'gx-grid', multi: true, solo: [ANY], value: regions });
+    function places() {
+      return where.get().map(function (r) {
+        var inside = towns.filter(function (t) { return REGION_OF[t] === r; });
+        return inside.length ? r + ' (' + inside.join(', ') + ')' : r;
+      });
+    }
     var flight = chips({ opts: FLIGHTS });
     var date = dateQuestion();
     var people = peopleQuestion();
@@ -245,7 +257,7 @@
       err.textContent = bad ? bad[1] : '';
       if (bad) { bad[0].focus(); return; }
       var d = date.get();
-      var base = Object.assign({ companions: who.get(), wishes: what.get(), cities: where.get(), items: [ALL_IN], flightBy: flight.get()[0] || '', period: d.period, memo: memo.value.trim() }, people.get());
+      var base = Object.assign({ companions: who.get(), wishes: what.get(), cities: places(), items: [ALL_IN], flightBy: flight.get()[0] || '', period: d.period, memo: memo.value.trim() }, people.get());
       go.disabled = true;
       go.textContent = '접수 중...';
       send('', {
@@ -265,9 +277,9 @@
       el('div', { 'class': 'gx-title', text: opt.title || '말씀만 하세요, 나머지는 저희가' }),
       el('div', { 'class': 'gx-lead', text: '끌리는 것만 고르세요. 항공·호텔·차량·한국어 가이드까지 저희가 준비합니다.' }),
       el('div', { 'class': 'gx-folds' }, [
+        fold('어디로 가세요?', '여러 개 가능', [where.node], function () { return places().join(', '); }),
         fold('누구와 가세요?', '여러 개 가능', [who.node], listed(who)),
         fold('무엇을 하고 싶으세요?', '여러 개 가능', [what.node], listed(what)),
-        fold('어디로 가세요?', '여러 개 가능', [where.node], listed(where)),
         date.node,
         people.node,
         fold('항공권', '', [flight.node], listed(flight)),
