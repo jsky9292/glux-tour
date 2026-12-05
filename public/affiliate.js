@@ -3,6 +3,7 @@
  * ------------------------------------------------------------
  * 사용법 — 글 본문 원하는 위치에 한 줄 넣기:
  *   <div class="glux-stay" data-areas="namba,umeda,usj"></div>
+ *   (선택) data-title="제목 문구"
  * 페이지 하단(</body> 앞)에 한 번:
  *   <script src="/affiliate.js" defer></script>
  *
@@ -13,7 +14,7 @@
 (function () {
   var PARTNERS = [
     {
-      key: 'agoda', name: '아고다', id: '', // 예: '1234567' (Agoda Partners의 CID)
+      key: 'agoda', name: '아고다', id: '', // Agoda Partners CID
       url: function (q, id) {
         return 'https://www.agoda.com/ko-kr/search?textToSearch=' + q + (id ? '&cid=' + id : '');
       }
@@ -26,51 +27,91 @@
       }
     },
     {
-      key: 'booking', name: '부킹닷컴', id: '', // 예: '1234567' (aid)
+      key: 'booking', name: '부킹닷컴', id: '', // aid
       url: function (q, id) {
         return 'https://www.booking.com/searchresults.ko.html?ss=' + q + (id ? '&aid=' + id : '');
       }
     }
   ];
 
-  // 지역별 검색어와 현지 팁. 새 지역은 여기에 추가.
+  // 지역별 이름·검색어·추천 대상·현지 팁. 새 지역은 여기에 추가.
   var AREAS = {
-    namba:       { label: '난바·도톤보리', q: 'Namba, Osaka', tip: '먹거리·쇼핑 동선 최강. 간사이공항 난카이선 한 번에 도착.' },
-    shinsaibashi:{ label: '신사이바시', q: 'Shinsaibashi, Osaka', tip: '난바보다 조금 조용하면서 도보권. 쇼핑 위주 일정에 추천.' },
-    umeda:       { label: '우메다·오사카역', q: 'Umeda, Osaka', tip: '교토·고베 이동이 많은 일정이면 우메다가 가장 편합니다.' },
-    usj:         { label: '유니버설시티(USJ)', q: 'Universal City, Osaka', tip: 'USJ 오픈런 하는 날은 파크 앞 호텔 1박이 체력 아끼는 방법.' },
-    shinosaka:   { label: '신오사카', q: 'Shin-Osaka', tip: '신칸센 이용·짧은 일정에 실속형.' },
-    tennoji:     { label: '덴노지', q: 'Tennoji, Osaka', tip: '간사이공항 하루카 직통, 가성비 숙소가 많습니다.' },
-    kyoto:       { label: '교토역', q: 'Kyoto Station', tip: '교토 1박 이상이면 역 주변이 이동이 가장 쉽습니다.' },
-    kobe:        { label: '고베 산노미야', q: 'Sannomiya, Kobe', tip: '야경·하버랜드 일정이면 산노미야 숙박 추천.' },
-    fukuoka:     { label: '하카타·텐진', q: 'Hakata, Fukuoka', tip: '공항에서 지하철 5분, 하카타역 주변이 가장 편합니다.' },
-    sapporo:     { label: '삿포로 스스키노', q: 'Susukino, Sapporo', tip: '겨울엔 지하상가로 이어진 오도리·스스키노가 편합니다.' },
-    tokyo:       { label: '신주쿠', q: 'Shinjuku, Tokyo', tip: '처음 도쿄라면 교통 요지인 신주쿠가 무난합니다.' },
-    nagoya:      { label: '나고야역', q: 'Nagoya Station', tip: '근교 이동이 많으면 나고야역 앞이 가장 편합니다.' },
-    okinawa:     { label: '나하 국제거리', q: 'Kokusai Street, Naha', tip: '렌터카 없이 다니면 국제거리 주변이 편합니다.' }
+    namba:        { ko: '난바·도톤보리', en: 'Namba', q: 'Namba, Osaka', best: '첫 오사카 · 미식 · 쇼핑', tip: '밤늦게까지 먹고 걷기 좋은 중심가. 간사이공항에서 난카이선으로 환승 없이 들어옵니다.' },
+    shinsaibashi: { ko: '신사이바시', en: 'Shinsaibashi', q: 'Shinsaibashi, Osaka', best: '쇼핑 · 커플', tip: '난바까지 걸어서 10분, 그러면서도 한결 조용한 밤을 보낼 수 있습니다.' },
+    umeda:        { ko: '우메다·오사카역', en: 'Umeda', q: 'Umeda, Osaka', best: '교토·고베 연계 · 부모님 동반', tip: 'JR·한큐·한신이 모두 모이는 교통 요지. 근교 일정이 많을수록 이동이 줄어듭니다.' },
+    usj:          { ko: '유니버설 시티', en: 'Universal City', q: 'Universal City, Osaka', best: 'USJ 오픈런 · 아이 동반', tip: '파크 정문까지 도보 3분. 오픈런하는 날 하루만 묵어도 아이 체력이 확 달라집니다.' },
+    shinosaka:    { ko: '신오사카', en: 'Shin-Osaka', q: 'Shin-Osaka', best: '신칸센 · 짧은 일정', tip: '신칸센 타는 날 앞뒤로 묵기 좋은 실속형 거점입니다.' },
+    tennoji:      { ko: '덴노지', en: 'Tennoji', q: 'Tennoji, Osaka', best: '가성비 · 공항 직통', tip: '하루카로 간사이공항 직통. 같은 등급이라도 중심가보다 합리적입니다.' },
+    kyoto:        { ko: '교토역', en: 'Kyoto Station', q: 'Kyoto Station', best: '교토 1박 이상', tip: '버스·전철이 모두 출발하는 곳이라 짐 들고 다니기 가장 편합니다.' },
+    kobe:         { ko: '고베 산노미야', en: 'Sannomiya', q: 'Sannomiya, Kobe', best: '야경 · 하버랜드', tip: '야경 보고 늦게 돌아와도 부담 없는 고베의 중심입니다.' },
+    fukuoka:      { ko: '하카타·텐진', en: 'Hakata', q: 'Hakata, Fukuoka', best: '첫 후쿠오카 · 짧은 일정', tip: '공항에서 지하철로 5분. 도착 당일부터 일정을 꽉 채울 수 있습니다.' },
+    sapporo:      { ko: '삿포로 스스키노', en: 'Susukino', q: 'Susukino, Sapporo', best: '겨울 여행 · 미식', tip: '지하상가로 오도리까지 이어져 눈 오는 날에도 편합니다.' },
+    tokyo:        { ko: '신주쿠', en: 'Shinjuku', q: 'Shinjuku, Tokyo', best: '첫 도쿄 · 교통', tip: '어디로 가든 환승 한 번이면 닿는 도쿄의 교통 중심입니다.' },
+    nagoya:       { ko: '나고야역', en: 'Nagoya Station', q: 'Nagoya Station', best: '근교 연계', tip: '이누야마·도요타 등 근교로 나가기 가장 좋은 위치입니다.' },
+    okinawa:      { ko: '나하 국제거리', en: 'Kokusai-dori', q: 'Kokusai Street, Naha', best: '뚜벅이 여행', tip: '렌터카 없이 다닌다면 모노레일과 가까운 국제거리 주변이 편합니다.' }
   };
 
-  var CSS =
-    '.glux-stay{margin:34px 0;padding:24px 22px;background:#fff;border:1px solid #ecdcc0;border-radius:16px;font-family:inherit}' +
-    '.glux-stay .gs-k{font-size:11px;letter-spacing:2.5px;color:#8a6427;font-weight:700;margin-bottom:4px}' +
-    '.glux-stay .gs-h{font-size:19px;font-weight:700;color:#141720;margin-bottom:14px;word-break:keep-all}' +
-    '.glux-stay .gs-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}' +
-    '.glux-stay .gs-tab{border:1px solid #e4d6bb;background:#fbf6ec;color:#4a4f5c;border-radius:20px;padding:7px 14px;font-size:14px;cursor:pointer;transition:.15s}' +
-    '.glux-stay .gs-tab[aria-selected=true]{background:#141720;border-color:#141720;color:#fff}' +
-    '.glux-stay .gs-tip{font-size:15px;color:#4a4f5c;margin:0 0 14px;word-break:keep-all}' +
-    '.glux-stay .gs-sub{font-size:13px;color:#4a4f5c;margin:0 0 8px}' +
-    '.glux-stay .gs-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}' +
-    '.glux-stay .gs-btn{display:block;text-align:center;padding:12px 10px;border-radius:10px;background:#b98a3e;color:#141720;font-weight:700;font-size:15px;text-decoration:none;transition:.15s}' +
-    '.glux-stay .gs-btn:hover{transform:translateY(-2px);background:#c99a4c}' +
-    '.glux-stay .gs-btn:active{transform:scale(.98)}' +
-    '.glux-stay .gs-note{font-size:12px;color:#7a7e8c;margin-top:12px;line-height:1.6;word-break:keep-all}' +
-    '.glux-stay .gs-note a{color:#8a6427}';
+  var CSS = [
+    '.glux-stay{margin:38px 0;padding:26px 24px 20px;background:#fff;border:1px solid #ece6da;border-radius:18px;box-shadow:0 2px 14px rgba(20,23,32,.04)}',
+    '.gs-k{display:flex;align-items:center;gap:12px;font-family:"Cormorant Garamond",serif;font-size:13px;font-weight:600;letter-spacing:4px;color:#8a6427;text-transform:uppercase}',
+    '.gs-k::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#e0cfae,transparent)}',
+    '.gs-h{font-size:20px;font-weight:700;color:#141720;margin:8px 0 6px;line-height:1.4;word-break:keep-all}',
+    '.gs-lead{font-size:14.5px;color:#6b6f7b;margin:0 0 8px;word-break:keep-all}',
+    '.gs-row{display:grid;grid-template-columns:44px 1fr;gap:0 4px;padding:18px 0;border-top:1px solid #f0ebe1}',
+    '.gs-no{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1;color:#c9a46a;font-weight:500;font-variant-numeric:lining-nums}',
+    '.gs-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}',
+    '.gs-name b{font-size:17px;font-weight:700;color:#141720;letter-spacing:-.2px}',
+    '.gs-name i{font-style:normal;font-family:"Cormorant Garamond",serif;font-size:15px;color:#9a9eaa;letter-spacing:.5px}',
+    '.gs-best{font-size:12.5px;font-weight:600;color:#8a6427;margin:5px 0 7px;letter-spacing:.2px}',
+    '.gs-tip{font-size:15px;line-height:1.7;color:#4a4f5c;margin:0 0 14px;word-break:keep-all}',
+    '.gs-act{display:grid;grid-template-columns:repeat(3,1fr);max-width:420px;border:1px solid #e6dcc8;border-radius:10px;overflow:hidden}',
+    '.gs-act a{display:flex;align-items:center;justify-content:center;gap:4px;padding:11px 4px;font-size:14px;font-weight:600;color:#141720;text-decoration:none;background:#fff;transition:background .18s,color .18s}',
+    '.gs-act a+a{border-left:1px solid #e6dcc8}',
+    '.gs-act a span{font-size:12px;color:#b98a3e;transition:transform .18s,color .18s}',
+    '.gs-act a:hover{background:#141720;color:#fff}',
+    '.gs-act a:hover span{color:#e0bd6e;transform:translate(2px,-2px)}',
+    '.gs-act a:active{background:#0c0c14}',
+    '.gs-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;padding-top:16px;border-top:1px solid #f0ebe1}',
+    '.gs-note{font-size:11.5px;line-height:1.6;color:#9a9eaa;margin:0;flex:1 1 220px;word-break:keep-all}',
+    '.gs-q{font-size:13.5px;font-weight:600;color:#8a6427;text-decoration:none;white-space:nowrap;border-bottom:1px solid #e0cfae;padding-bottom:1px}',
+    '.gs-q:hover{color:#141720;border-color:#141720}',
+    '@media (max-width:420px){.glux-stay{padding:22px 18px 16px}.gs-row{grid-template-columns:36px 1fr}.gs-no{font-size:26px}}'
+  ].join('');
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
     return n;
+  }
+
+  function row(key, idx) {
+    var a = AREAS[key];
+    var r = el('div', 'gs-row');
+    r.appendChild(el('div', 'gs-no', ('0' + (idx + 1)).slice(-2)));
+    var body = el('div');
+    var name = el('div', 'gs-name');
+    name.appendChild(el('b', null, a.ko));
+    name.appendChild(el('i', null, a.en));
+    body.appendChild(name);
+    body.appendChild(el('div', 'gs-best', a.best));
+    body.appendChild(el('p', 'gs-tip', a.tip));
+    var act = el('div', 'gs-act');
+    PARTNERS.forEach(function (p) {
+      var link = el('a', null, p.name);
+      link.appendChild(el('span', null, '↗'));
+      link.href = p.url(encodeURIComponent(a.q), p.id, p);
+      link.target = '_blank';
+      link.rel = 'sponsored nofollow noopener';
+      link.setAttribute('aria-label', a.ko + ' 숙소 ' + p.name + '에서 보기 (새 창)');
+      link.addEventListener('click', function () {
+        if (window.gtag) gtag('event', 'affiliate_click', { partner: p.key, area: key, page: location.pathname });
+      });
+      act.appendChild(link);
+    });
+    body.appendChild(act);
+    r.appendChild(body);
+    return r;
   }
 
   function render(box) {
@@ -81,56 +122,22 @@
     var hasAffiliate = PARTNERS.some(function (p) { return p.id; });
 
     box.textContent = '';
-    box.appendChild(el('div', 'gs-k', 'HOTEL'));
-    box.appendChild(el('div', 'gs-h', box.getAttribute('data-title') || '이 코스에 맞는 숙소 찾기'));
+    box.appendChild(el('div', 'gs-k', 'Where to stay'));
+    box.appendChild(el('div', 'gs-h', box.getAttribute('data-title') || '어디에 묵을까, 동선으로 고르세요'));
+    box.appendChild(el('p', 'gs-lead', '현지 가이드가 추천하는 숙소 위치예요. 업체별 요금과 빈방을 바로 비교해 보세요.'));
+    keys.forEach(function (k, i) { box.appendChild(row(k, i)); });
 
-    var tabs = el('div', 'gs-tabs');
-    tabs.setAttribute('role', 'tablist');
-    var tip = el('p', 'gs-tip');
-    var btns = el('div', 'gs-btns');
-
-    function select(key) {
-      var a = AREAS[key];
-      Array.prototype.forEach.call(tabs.children, function (t) {
-        t.setAttribute('aria-selected', String(t.getAttribute('data-k') === key));
-      });
-      tip.textContent = a.tip;
-      btns.textContent = '';
-      PARTNERS.forEach(function (p) {
-        var link = el('a', 'gs-btn', p.name + ' →');
-        link.href = p.url(encodeURIComponent(a.q), p.id, p);
-        link.target = '_blank';
-        link.rel = 'sponsored nofollow noopener';
-        link.addEventListener('click', function () {
-          if (window.gtag) gtag('event', 'affiliate_click', { partner: p.key, area: key, page: location.pathname });
-        });
-        btns.appendChild(link);
-      });
-    }
-
-    keys.forEach(function (k) {
-      var t = el('button', 'gs-tab', AREAS[k].label);
-      t.type = 'button';
-      t.setAttribute('role', 'tab');
-      t.setAttribute('data-k', k);
-      t.addEventListener('click', function () { select(k); });
-      tabs.appendChild(t);
+    var foot = el('div', 'gs-foot');
+    foot.appendChild(el('p', 'gs-note', hasAffiliate
+      ? '제휴 링크가 포함되어 있어 예약 시 GLUX가 소정의 수수료를 받을 수 있습니다. 고객님께 추가 비용은 없습니다.'
+      : '각 업체 사이트로 이동해 실시간 요금을 확인합니다.'));
+    var q = el('a', 'gs-q', '숙소·차량·가이드 한 번에 맡기기 →');
+    q.href = '/private/';
+    q.addEventListener('click', function () {
+      if (window.gtag) gtag('event', 'cta_click', { from: 'stay_box' });
     });
-    if (keys.length > 1) box.appendChild(tabs);
-    box.appendChild(tip);
-    box.appendChild(el('div', 'gs-sub', '요금·빈방 비교하기'));
-    box.appendChild(btns);
-
-    var note = el('p', 'gs-note');
-    note.appendChild(document.createTextNode(
-      (hasAffiliate ? '※ 제휴 링크가 포함되어 있어, 예약 시 GLUX가 소정의 수수료를 받을 수 있습니다(추가 비용 없음). ' : '') +
-      '숙소·차량·가이드까지 한 번에 맡기고 싶다면 '));
-    var inq = el('a', null, '무료 맞춤견적 →');
-    inq.href = '/private/';
-    note.appendChild(inq);
-    box.appendChild(note);
-
-    select(keys[0]);
+    foot.appendChild(q);
+    box.appendChild(foot);
   }
 
   function init() {
